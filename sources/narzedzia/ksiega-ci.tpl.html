@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="%%LANG%%">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%MARKA%% — %T:okl_podtytul%</title>
+<style>
+%%FONTS%%
+:root{--ink:#0b0b0b;--paper:#f4f3ef;--mute:#0b0b0b99;--line:#0b0b0b2e;--red:#f04a41;--green:#20c568;--pad:clamp(16px,4vw,48px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 "Inter Tight",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"M0 Ink";font-weight:700;margin:0;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.cap{font-family:"M0 Ink";font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+/* nawigacja */
+nav.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:48px;overflow-x:auto;white-space:nowrap}
+nav.top b{font-family:"M0 Ink";font-weight:700;font-size:18px}
+nav.top a{font-family:"M0 Ink";font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav.top a:hover,nav.top a.on{border-bottom-color:var(--ink)}
+/* okładka */
+.cover{background:var(--ink);color:var(--paper);min-height:calc(100vh - 48px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,4vw,56px) 0}
+.cover .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cover h1{font-size:clamp(72px,19vw,260px);line-height:.9;letter-spacing:0;margin:0}
+.cover h1.p{font-family:"M0 Ink Punkt";font-weight:400}
+.cover .usp{font-size:clamp(18px,2.4vw,30px);max-width:30ch;line-height:1.25}
+.cover .zas{font-family:"M0 Ink";font-weight:700;font-size:clamp(14px,1.6vw,20px)}
+.cover small{opacity:.7;display:block;margin-top:8px}
+/* sekcje */
+section.pg{padding:clamp(28px,5vw,64px) 0;border-bottom:1px solid var(--ink)}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:20px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.sh h2{font-size:clamp(28px,4vw,48px)}
+.lead{max-width:72ch;margin:0 0 24px;font-size:16px}
+h3.b{font-size:20px;margin:36px 0 10px}
+.note{color:var(--mute);font-size:13px;max-width:80ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink);margin:0 0 28px}
+.rules div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px}
+.rules b{display:block;font-family:"M0 Ink";font-size:30px;line-height:1;margin-bottom:8px}
+.corners{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin:8px 0 24px}
+.corners .big{font-family:"M0 Ink";font-weight:700;font-size:clamp(60px,11vw,120px);line-height:1.1;display:flex;gap:6px;flex-wrap:wrap}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0 8px}
+.fam div{border:1px solid var(--ink);padding:14px;background:#fff}
+.fam .t{font-size:54px;line-height:1.1;margin:0 0 6px;white-space:nowrap;overflow:hidden}
+.fam small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.logos .lg{padding:22px;display:flex;align-items:center;justify-content:center}.logos .lg.w{background:#fff;border:1px solid var(--ink)}.logos .lg.k{background:#0b0b0b}
+.logos img{max-width:100%;max-height:90px}
+/* tablica znaków */
+.grp{margin:0 0 22px}.grp h4{font-size:15px;margin:0 0 8px}.grp h4 em{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-size:12px;color:var(--mute);margin-left:8px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+button.g{all:unset;box-sizing:border-box;cursor:pointer;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:78px;gap:2px}
+button.g span{font-family:"M0 Ink";font-size:34px;line-height:1.2}
+button.g.lab span{font-family:"IBM Plex Mono";font-size:13px}
+button.g small{font-family:"IBM Plex Mono";font-size:9.5px;color:var(--mute)}
+button.g:hover,button.g:focus-visible{background:var(--ink);color:var(--paper)}button.g:hover small,button.g:focus-visible small{color:var(--paper)}
+#zoom{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--ink);color:var(--paper);padding:14px 18px;min-width:180px;display:none}
+#zoom.on{display:block}#zoom .z{font-family:"M0 Ink";font-weight:700;font-size:120px;line-height:1.2;text-align:center}#zoom .zp{font-family:"M0 Ink Punkt";font-size:120px;line-height:1.2;text-align:center}
+#zoom small{display:block;font-family:"IBM Plex Mono";font-size:11px;text-align:center;max-width:240px}
+.gfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0 24px}
+.gfc{position:relative;border:1px solid var(--ink);padding:12px 14px;display:flex;justify-content:space-between;background:#fff;overflow:hidden}
+.gfc i{position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--ink)}.gfc span{font-family:"IBM Plex Mono"}
+/* tabele */
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0 18px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:var(--paper);font-family:"M0 Ink";font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border-color:var(--ink)}
+td.bar{position:relative;min-width:130px}td.bar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#0b0b0b18}td.bar span{position:relative;font-family:"IBM Plex Mono";font-size:12px}
+.ok{background:var(--ink);color:var(--paper);padding:1px 7px;font-family:"M0 Ink";font-weight:700;font-size:11px;letter-spacing:.06em}.no{border:1px solid var(--red);color:var(--red);padding:1px 7px;font-family:"M0 Ink";font-weight:700;font-size:11px}
+.floors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 14px}.floors div{border:1px solid var(--ink);padding:12px 14px;background:#fff;font-size:13.5px}
+/* anatomia */
+.two{display:grid;grid-template-columns:1fr;gap:12px}.tw{overflow-x:auto;max-width:100%}.metw{max-width:560px}
+.anat{position:relative;height:336px;overflow-x:auto;font-family:"M0 Ink";font-size:280px;line-height:1.2;white-space:nowrap;background:#fff;border:1px solid var(--ink);overflow:hidden;padding-left:14px}
+.anat .tx{position:relative;z-index:2;display:inline-block}
+.ln{position:absolute;left:0;right:0;border-top:1px solid #0b0b0b66;z-index:1}.ln.k{border-top-color:var(--red)}.ln.s{border-top-style:dashed}
+.ln span{position:absolute;right:8px;top:-17px;font-family:"IBM Plex Mono";font-size:10.5px;background:#fff;padding:0 4px;color:#0b0b0bcc}
+.gridimgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 14px}.gridimgs figure{margin:0;border:1px solid var(--ink);background:#fff}.gridimgs img{width:100%;height:330px;object-fit:contain;display:block;background:#fff}.gridimgs figcaption{font-family:"M0 Ink";font-weight:700;padding:4px 10px;border-top:1px solid var(--ink)}
+.wcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 22px}.wb{display:grid;grid-template-columns:22px 1fr 34px;gap:8px;align-items:center;height:20px}.wb b{font-family:"M0 Ink";font-size:16px;line-height:1}.wb i{display:block;height:9px;width:var(--w);background:var(--ink)}.wb span{font-family:"IBM Plex Mono";font-size:10.5px;color:var(--mute)}
+.kers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.kp{border:1px solid var(--ink);background:#fff;padding:8px 10px}.kp div{font-family:"M0 Ink";font-size:44px;line-height:1.15}.kp .k0{font-kerning:none;font-feature-settings:"kern" 0;color:#0b0b0b88}.kp small{font-family:"IBM Plex Mono";font-size:11px;color:var(--mute)}
+.ovs{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.ov{position:relative;width:200px;height:260px;border:1px solid var(--ink);background:#fff}.ov span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"M0 Ink";font-size:210px;line-height:1}.ov .b{color:#b8b8b8;font-weight:700}.ov .r{color:#0b0b0b;font-weight:400}
+.accd{font-family:"M0 Ink";font-size:44px;line-height:1.25;word-break:break-all;background:#fff;border:1px solid var(--ink);padding:10px 14px}
+.ssd{display:flex;gap:30px;flex-wrap:wrap;align-items:baseline}.ssd div{font-family:"M0 Ink";font-size:84px;line-height:1.3;background:#fff;border:1px solid var(--ink);padding:6px 18px}.ssd .on{font-feature-settings:"ss01"}
+/* zasady */
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}.pair div{border:1px solid var(--ink);background:#fff;padding:18px}.pair h5{margin:0 0 8px;font-family:"M0 Ink";font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.pair .a{font-family:"M0 Ink";font-weight:700;font-size:34px;line-height:1.1}.pair .b{font-size:16px}.pair .c{font-family:"IBM Plex Mono";font-size:14px}
+.sw{display:inline-block;width:34px;text-align:center;font-style:normal;font-family:"M0 Ink";font-weight:700;margin-right:6px;border:1px solid var(--line)}
+.dds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.dd{border:1px solid var(--ink);background:#fff;display:flex;flex-direction:column}.dd .ex{padding:14px 16px;min-height:88px;overflow:hidden;display:flex;align-items:center}.dd .cap{border-top:1px solid var(--ink);padding:8px 12px;font:400 12.5px/1.35 "Inter Tight";text-transform:none;letter-spacing:0}.dd.do .cap b{color:#0b7a3a}.dd.dn .cap b{color:var(--red)}
+.dd.dn{border-color:var(--red)}.dd.dn .cap{border-top-color:var(--red)}
+.d1{margin:0;font-family:"M0 Ink";font-weight:700;font-size:30px;line-height:1.1;white-space:nowrap}.x1{transform:scaleX(1.45);transform-origin:left}.x2{-webkit-text-stroke:2.5px #0b0b0b}.x3{color:transparent;-webkit-text-stroke:1.5px #0b0b0b}.x4{letter-spacing:-.1em}.x5{transform:skewX(-14deg)}.x6{text-shadow:0 0 12px #20c568,4px 4px 0 #aaa}
+.d7{margin:0;font-family:"M0 Ink";font-size:14px;line-height:1.5}.d2{margin:0;font-family:"M0 Ink";font-weight:700;font-size:12px;letter-spacing:.08em}.dd .ex:has(.d3){background:#0b0b0b}.d3{margin:0;font-family:"M0 Ink Punkt";font-size:38px;color:#20c568;text-shadow:0 0 3px #20c56899}
+/* makiety */
+.mocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:stretch}.mk{display:flex;flex-direction:column}.mk .in{flex:1;display:flex;flex-direction:column;justify-content:center}
+.mk{border:1px solid var(--ink);background:#fff}.mk>h5{margin:0;padding:6px 12px;border-bottom:1px solid var(--ink);font-family:"M0 Ink";font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--paper)}.mk .in{padding:16px}
+.mk.full{grid-column:1/-1}
+.site{background:#f4f3ef;border:1px solid var(--ink)}.site .n{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--ink)}.site .n b{font-family:"M0 Ink";font-size:22px}.site .n span{font-family:"M0 Ink";font-weight:700;font-size:12px;letter-spacing:.08em;margin-left:20px}
+.site .h{padding:42px 24px 36px}.site h6{font-family:"M0 Ink";font-weight:700;font-size:clamp(38px,6vw,76px);line-height:1;margin:0 0 14px}.site p{margin:0 0 20px;max-width:34ch;font-size:16px}
+.btn{align-self:flex-start;display:inline-block;font-family:"M0 Ink";font-weight:700;font-size:12px;letter-spacing:.08em;padding:13px 22px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);margin:0 8px 8px 0}.btn.o{background:transparent;color:var(--ink)}.btn.d{opacity:.35}.btn.f{outline:3px solid var(--ink);outline-offset:3px}
+.card{border:1px solid var(--ink);padding:18px;background:#fff}.card h6{font-family:"M0 Ink";font-weight:700;font-size:26px;margin:0 0 6px}.card .num{font-family:"M0 Ink Punkt";font-size:48px;line-height:1.1;color:var(--ink);margin:10px 0}.card p{margin:0;font-size:14px;color:#0b0b0bcc}
+.card .led{display:inline-block;width:10px;height:10px;background:var(--green);margin-right:8px;vertical-align:middle}
+.poster{aspect-ratio:1/1.414;max-width:330px;background:var(--ink);color:var(--paper);padding:24px;display:flex;flex-direction:column;justify-content:space-between;margin:0 auto}.poster h6{font-family:"M0 Ink";font-weight:700;font-size:118px;line-height:.9;margin:0}.poster .p{font-family:"M0 Ink Punkt";font-size:34px;color:var(--green)}.poster small{font-family:"M0 Ink";font-weight:700;font-size:11px;letter-spacing:.08em}
+.biz{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.biz>div{width:255px;height:165px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--line)}.biz .f{background:var(--ink);color:var(--paper)}.biz .f b{font-family:"M0 Ink";font-size:46px;line-height:1}.biz .r{background:var(--paper);border:1px solid var(--ink)}.biz .r b{font-family:"M0 Ink";font-weight:700;font-size:18px}.biz .r small{font-size:11px;line-height:1.4;display:block}.biz .f small{font-family:"M0 Ink";font-weight:700;font-size:9px;letter-spacing:.08em}
+.phwrap{height:470px;display:flex;justify-content:center;overflow:hidden}.phone{width:390px;height:690px;border:10px solid var(--ink);border-radius:36px;background:var(--paper);transform:scale(.66);transform-origin:top center;padding:44px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:none}
+.phone .st{display:flex;justify-content:space-between;font-family:"M0 Ink";font-weight:700;font-size:12px;letter-spacing:.08em}.phone h6{font-family:"M0 Ink";font-weight:700;font-size:44px;margin:4px 0 0}.phone .big{font-family:"M0 Ink Punkt";font-size:68px;line-height:1;color:var(--ink);background:var(--ink);color:var(--green);padding:18px;text-shadow:0 0 6px #20c56888}.phone .li{border:1px solid var(--ink);padding:14px 16px;display:flex;justify-content:space-between;background:#fff;font-size:16px}.phone .li b{font-family:"M0 Ink";font-weight:700;font-size:20px}
+/* pliki */
+pre{background:#fff;border:1px solid var(--ink);padding:14px;margin:6px 0 14px;overflow:auto;font:12.5px/1.6 "IBM Plex Mono",monospace}
+.foot{padding:26px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}.foot b{font-family:"M0 Ink";font-size:26px;color:var(--ink)}
+@media (max-width:760px){.two{grid-template-columns:1fr}.logos{grid-template-columns:1fr}.anat{font-size:200px;height:240px}.phwrap{height:340px}.phone{transform:scale(.46)}}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ html{scroll-behavior:auto}body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav.top,#zoom{display:none!important}
+ .wrap{max-width:none;padding:0 4px}
+ .cover{min-height:178mm;height:178mm;break-after:page;padding:20px 0}.cover h1{font-size:150px}
+ section.pg{break-before:page;padding:6px 0 0;border-bottom:0}
+ .grp,.dd,.kp,figure,tr,.mk,.pair>div,.fam>div,.rules>div,.gfc,.ov,pre{break-inside:avoid}
+ .sh{margin-bottom:10px}.sh h2{font-size:34px}
+ button.g{height:60px}button.g span{font-size:26px}.gg{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+ .gridimgs img{height:230px}pre{font-size:10.5px;padding:8px}.foot{padding:8px 0 0;break-before:avoid}.lead{margin-bottom:10px}.phwrap{height:470px}.mk.full{grid-column:auto}.mocks{grid-template-columns:1fr 1fr}
+ table{font-size:11px}th,td{padding:4px 7px}
+}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>%%MARKA%%</b>%%NAV%%</div></nav>
+
+<header class="cover" id="okladka"><div class="wrap" style="display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:28px">
+  <div class="row"><span class="cap">%T:okl_podtytul%</span><span class="cap">%T:okl_czesc%</span></div>
+  <div><h1>%%MARKA%%</h1><h1 class="p">%%MARKA%%</h1></div>
+  <div class="row" style="align-items:flex-end">
+    <div><div class="usp">%T:okl_usp%</div><div class="zas" style="margin-top:14px">%T:okl_zasada%</div></div>
+    <div style="text-align:right"><span class="cap">v%%WERSJA%% · %%DATA%%</span><small>%%WYDAWCA%%</small><small>%T:okl_wczesniej%</small></div>
+  </div>
+</div></header>
+
+<main>
+<section class="pg" id="idea"><div class="wrap">
+  <div class="sh"><h2>%T:s1%</h2></div>
+  <p class="lead">%T:s1_p%</p>
+  <div class="rules">
+    <div><b>1</b><strong>%T:r1%</strong><br>%T:r1p%</div>
+    <div><b>0 45 90</b><strong>%T:r2%</strong><br>%T:r2p%</div>
+    <div><b>×0</b><strong>%T:r3%</strong><br>%T:r3p%</div>
+    <div><b>▮</b><strong>%T:r4%</strong><br>%T:r4p%</div>
+  </div>
+  <h3 class="b">%T:s1_dwa%</h3>
+  <div class="corners"><div class="big"><span>m</span><span>R</span><span>3</span><span style="margin-left:24px">A</span><span>D</span><span>O</span></div><p class="note" style="max-width:46ch">%T:s1_dwa_p%</p></div>
+  <h3 class="b">%T:s1_rodz%</h3>
+  <div class="fam">
+    <div><p class="t" style="font-family:'M0 Ink';font-weight:400">m0.ink</p><small><b>%%FAMILIA%% Regular</b> · 400<br>%T:cut_solid%</small></div>
+    <div><p class="t" style="font-family:'M0 Ink';font-weight:700">m0.ink</p><small><b>%%FAMILIA%% Bold</b> · 700<br>%T:cut_solid%</small></div>
+    <div><p class="t" style="font-family:'M0 Ink Punkt';font-weight:400">m0.ink</p><small><b>%%PUNKT%% Regular</b> · 400<br>%T:cut_punkt%</small></div>
+    <div><p class="t" style="font-family:'M0 Ink Punkt';font-weight:700">m0.ink</p><small><b>%%PUNKT%% Bold</b> · 700<br>%T:cut_punkt%</small></div>
+  </div>
+  <h3 class="b">%T:s1_zrodla%</h3>
+  <p class="note">%T:s1_zrodla_p%</p>
+  %%LOGOS%%
+</div></section>
+
+<section class="pg" id="znaki"><div class="wrap">
+  <div class="sh"><h2>%T:s2%</h2></div>
+  <p class="lead">%TN:s2_p%</p>
+  <h3 class="b">%T:gf%</h3><p class="note">%T:gf_p%</p>
+  <div class="gfs">%%GF%%</div>
+  %%TAB%%
+</div></section>
+
+<section class="pg" id="jezyki"><div class="wrap">
+  <div class="sh"><h2>%T:s3%</h2></div>
+  <p class="lead">%TS3%</p>
+  <div class="tw"><table><thead><tr><th>%T:th_lang%</th><th>%T:th_chars%</th><th>%T:th_share%</th><th>%T:th_state%</th><th>%T:th_missing%</th></tr></thead><tbody>%%LANGROWS%%</tbody></table></div>
+  <h3 class="b">%T:floors%</h3>
+  <div class="floors"><div>%T:fl1%</div><div>%T:fl2%</div><div>%T:fl3%</div></div>
+  <p class="note">%TREST%</p>
+</div></section>
+
+<section class="pg" id="siatka"><div class="wrap">
+  <div class="sh"><h2>%T:s4%</h2></div>
+  <p class="lead">%T:s4_p%</p>
+  <div class="two">
+    <div class="anat"><div class="tx">Hxpgb</div>%%ANAT%%</div>
+    <div class="metw"><h3 class="b">%T:met%</h3><div class="tw"><table><tbody>%%MET%%</tbody></table></div></div>
+  </div>
+  <h3 class="b">%T:grid_h%</h3><p class="note">%T:grid_p%</p>
+  <div class="gridimgs">%%GRIDIMGS%%</div>
+  <h3 class="b">%T:wid_h%</h3><p class="note">%T:wid_p%</p>
+  <div class="wcols">%%WID%%</div>
+  <h3 class="b">%T:ker_h%</h3><p class="note">%T:ker_p%</p>
+  <div class="kers">%%KER%%</div>
+  <h3 class="b">%T:bold_h%</h3><p class="note">%T:bold_p%</p>
+  <div class="ovs"><div class="ov"><span class="b">H</span><span class="r">H</span></div><div class="ov"><span class="b">R</span><span class="r">R</span></div><div class="ov"><span class="b">a</span><span class="r">a</span></div><div class="ov"><span class="b">g</span><span class="r">g</span></div><div class="ov"><span class="b">3</span><span class="r">3</span></div></div>
+  <h3 class="b">%T:acc_h%</h3><p class="note">%T:acc_p%</p>
+  <div class="accd">%%ACC%%</div>
+  <h3 class="b">%T:ss_h%</h3><p class="note">%T:ss_p%</p>
+  <div class="ssd"><div>start · tot</div><div class="on">start · tot</div></div>
+</div></section>
+
+<section class="pg" id="skala"><div class="wrap">
+  <div class="sh"><h2>%T:s5%</h2></div>
+  <p class="lead">%T:s5_p%</p>
+  <div class="tw"><table><thead><tr><th>%T:th_role%</th><th>%T:th_face%</th><th>%T:th_size%</th><th>%T:th_track%</th><th>%T:th_use%</th></tr></thead><tbody>%%SC%%</tbody></table></div>
+  <h3 class="b">%T:spc_h%</h3>
+  <div class="tw"><table><tbody>%%SPC%%</tbody></table></div>
+  <h3 class="b">%T:min_h%</h3><p class="note">%T:min_p%</p>
+  <div class="tw"><table><thead><tr><th>%T:th_what%</th><th>%T:th_screen%</th><th>%T:th_print%</th></tr></thead><tbody>%%MIN%%</tbody></table></div>
+</div></section>
+
+<section class="pg" id="zasady"><div class="wrap">
+  <div class="sh"><h2>%T:s6%</h2></div>
+  <h3 class="b" style="margin-top:0">%T:pair_h%</h3><p class="note">%T:pair_p%</p>
+  <div class="pair">
+    <div><h5>%%FAMILIA%% Bold</h5><p class="a">Headline 40</p></div>
+    <div><h5>Inter Tight 400</h5><p class="b">The quick brown fox jumps over the lazy dog. Zażółć gęślą jaźń.</p></div>
+    <div><h5>IBM Plex Mono 400</h5><p class="c">font-family: "M0 Ink";<br>stroke: 70 / 1000</p></div>
+  </div>
+  <h3 class="b">%T:col_h%</h3><p class="note">%T:col_p%</p>
+  <div class="tw"><table><thead><tr><th>%T:th_pair%</th><th>HEX</th><th>%T:th_ratio%</th><th>%T:th_ok%</th><th>%T:th_ok2%</th></tr></thead><tbody>%%KONT%%</tbody></table></div>
+  <p class="note">%T:col_src%</p>
+  <h3 class="b">%T:dos_h%</h3>
+  <div class="dds">%%DD%%</div>
+</div></section>
+
+<section class="pg" id="uzycie"><div class="wrap">
+  <div class="sh"><h2>%T:s7%</h2></div>
+  <p class="lead">%T:s7_p%</p>
+  <div class="mocks">
+    <div class="mk full"><h5>%T:ap_page%</h5><div class="in"><div class="site"><div class="n"><b>%%MARKA%%</b><div><span>%T:m_nav%</span><span>GLYPHS</span><span>GITHUB</span></div></div><div class="h"><h6>%T:m_hero%</h6><p>%T:m_hero_p%</p><span class="btn">%T:m_btn1%</span><span class="btn o">%T:m_btn2%</span></div></div></div></div>
+    <div class="mk"><h5>%T:ap_btn%</h5><div class="in"><span class="btn">%T:m_btn1%</span><span class="btn o">%T:m_btn2%</span><span class="btn d">%T:m_btn3%</span><span class="btn f">%T:m_btn4%</span></div></div>
+    <div class="mk"><h5>%T:ap_card%</h5><div class="in"><div class="card"><h6>%T:m_card_t%</h6><div class="num"><span class="led"></span>1 024</div><p>%T:m_card_p%</p></div></div></div>
+    <div class="mk"><h5>%T:ap_poster%</h5><div class="in"><div class="poster"><small>%%MARKA%% · FONT</small><h6>%T:m_poster%</h6><div><div class="p">0 45 90</div><small>%T:m_poster_p%</small></div></div></div></div>
+    <div class="mk"><h5>%T:ap_biz%</h5><div class="in"><div class="biz"><div class="f"><b>m0.ink</b><small>%%WYDAWCA%%</small></div><div class="r"><div><b>%T:m_biz_n%</b><small>%T:m_biz_r%</small></div><small>m0.ink/font<br>%%WYDAWCA%%</small></div></div></div></div>
+    <div class="mk"><h5>%T:ap_phone%</h5><div class="in"><div class="phwrap"><div class="phone"><div class="st"><span>09:41</span><span>%%MARKA%%</span></div><h6>%T:m_ph_t%</h6><div class="big">48 KHZ</div><div class="cap" style="margin-top:6px">%T:m_ph_l%</div><div class="li"><b>%T:m_ph_row%</b><span>12</span></div><div class="li"><b>%T:m_ph_row2%</b><span>3</span></div><div class="li"><b>%T:m_ph_row3%</b><span>1 024</span></div></div></div></div></div>
+  </div>
+</div></section>
+
+<section class="pg" id="pliki"><div class="wrap">
+  <div class="sh"><h2>%T:s8%</h2></div>
+  <h3 class="b" style="margin-top:0">%T:fmt_h%</h3>
+  <div class="tw"><table><tbody><tr><td><b>OTF</b> (CFF)</td><td class="mono">fonts/otf/M0Ink-*.otf · M0InkPunkt-*.otf</td><td>%%FMT1%%</td></tr><tr><td><b>TTF</b></td><td class="mono">fonts/ttf/M0Ink-*.ttf · M0InkPunkt-*.ttf</td><td>%%FMT2%%</td></tr><tr><td><b>WOFF2</b></td><td class="mono">fonts/webfonts/M0Ink-*.woff2 · M0InkPunkt-*.woff2</td><td>%%FMT3%%</td></tr></tbody></table></div>
+  <h3 class="b">%T:css_h%</h3><pre>%%CSS%%</pre>
+  <h3 class="b">%T:npm_h%</h3><pre>%%NPM%%</pre>
+  <p class="note">%%REPO%% · m0.ink/font</p>
+  <h3 class="b">%T:lic_h%</h3><p class="lead">%T:lic_p%</p>
+  <h3 class="b">%T:cite_h%</h3><pre>%%CITE%%</pre><pre>%%BIB%%</pre>
+  <h3 class="b">%T:own_h%</h3><p class="lead">%T:own_p%</p>
+  <div class="foot"><b>%%MARKA%%</b><span>%T:foot%</span></div>
+</div></section>
+</main>
+
+<div id="zoom" aria-live="polite"><div class="z" id="zg">A</div><div class="zp" id="zp">A</div><small id="zi"></small></div>
+<script>
+(function(){
+  var z=document.getElementById('zoom'),zg=document.getElementById('zg'),zp=document.getElementById('zp'),zi=document.getElementById('zi');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.g'); if(!b){ if(!e.target.closest('#zoom')) z.classList.remove('on'); return; }
+    var s=b.querySelector('span').textContent; zg.textContent=s; zp.textContent=s; zi.textContent='U+'+b.dataset.cp+' · '+b.dataset.nm; z.classList.add('on');
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); });
+  var links=[].slice.call(document.querySelectorAll('nav.top a')), secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function on(){ var y=window.scrollY+120, cur=0; secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; }); links.forEach(function(a,i){ a.classList.toggle('on',i===cur); }); }
+  window.addEventListener('scroll',on,{passive:true}); on();
+})();
+</script>
+</body>
+</html>

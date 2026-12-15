@@ -5,23 +5,25 @@
 **A free open-source typeface built from the m0 logo grammar.**
 One stroke. Only 0°, 45° and 90°. No curves.
 
-![m0.ink](documentation/hero.png)
+![m0.ink](https://raw.githubusercontent.com/Hei33enberg/m0ink-font/main/documentation/hero.png)
 
 m0.ink is drawn from the letters of the m0 logotypes. Every glyph follows the same rules:
 one stroke weight, horizontal, vertical and 45° lines only, butt ends, square corners or a 45° cut.
 The family has two cuts — **M0 Ink** (solid) and **M0 Ink Punkt** (dot matrix, a dot on the axis of every stroke) —
 each in **Regular** and **Bold**.
 
-![Character set](documentation/alfabet.png)
+![Character set](https://raw.githubusercontent.com/Hei33enberg/m0ink-font/main/documentation/alfabet.png)
 
-- 407 characters: Latin (Google Fonts *Latin Core*: Western, Central and Eastern European, Turkish, Baltic, Romanian, Hausa) and Cyrillic (Russian, Ukrainian, Mongolian)
+- 424 characters: Latin (Google Fonts *Latin Core*: Western, Central and Eastern European, Turkish, Baltic, Romanian, Hausa) and Cyrillic (Russian, Ukrainian, Mongolian)
 - tabular figures, € £ ¥ ₹ ₽ ₴ №, arrows, math signs, combining accents with mark positioning
 - stylistic set **ss01**: the *t* becomes an antenna, its stem drops below the baseline
 - formats: TTF, OTF, WOFF2
 
+Identity book (type scale, grid, usage rules, mockups): [`docs/m0ink-identity-book.html`](https://github.com/Hei33enberg/m0ink-font/blob/main/docs/m0ink-identity-book.html) · [PDF](https://github.com/Hei33enberg/m0ink-font/blob/main/docs/m0ink-identity-book.pdf)
+
 Try it and type your own text: **[m0.ink/font](https://m0.ink/font)**
 
-![Regular and Bold](documentation/wagi.png)
+![Regular and Bold](https://raw.githubusercontent.com/Hei33enberg/m0ink-font/main/documentation/wagi.png)
 
 ## Use
 
@@ -76,7 +78,8 @@ Desktop: install the files from `fonts/otf` (or `fonts/ttf`).
 | `fonts/otf` | OpenType CFF, for desktop |
 | `fonts/webfonts` | WOFF2, for the web |
 | `css/m0ink.css` | `@font-face` for all four styles |
-| `sources/` | the single source: every glyph described as stroke axes on a grid, plus SVG of each glyph |
+| `sources/` | the single source: every glyph described as stroke axes on a grid, plus SVG of each glyph; `ksiega-ci.py` generates the identity book |
+| `docs/` | identity book (HTML works offline, PDF) |
 
 ## Build from source
 
