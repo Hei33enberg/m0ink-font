@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Wydanie publiczne kroju RA Znak (OFL 1.1, 15.12.2026) — z tego samego źródła co kroj-ra-znak.py.
+"""Wydanie publiczne kroju m0.ink / M0 Ink (OFL 1.1 bez RFN, 15.12.2026; do 15.12 „RA Znak”) — z tego samego źródła co kroj-ra-znak.py.
 
 Uruchomienie:  python systemy/kroj/narzedzia/wydanie.py <katalog-wyjścia> [--wersja 1.000]
 Wynik:         <wy>/fonts/ttf/*.ttf · <wy>/fonts/otf/*.otf · <wy>/fonts/webfonts/*.woff2
-               rodziny „RA Znak” i „RA Znak Punkt”, każda Regular (kreska 70) i Bold (kreska 100)
+               rodziny „M0 Ink” i „M0 Ink Punkt”, każda Regular (kreska 70) i Bold (kreska 100)
 
 Różnice wobec plików produktowych (project/fonts):
 - bez słońca ꥟ (U+A95F) i bez COLR/CPAL — słońce to znak marki m0, nie litera; zostaje w produktach,
@@ -27,8 +27,13 @@ TU = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("kroj", os.path.join(TU, "kroj-ra-znak.py"))
 K = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(K)
 
-REPO = "https://github.com/Hei33enberg/ra-znak"
-COPYRIGHT = f"Copyright 2026 The RA Znak Project Authors ({REPO})"
+# ── NAZWA KROJU — jedyne miejsce (decyzja general@ 15.12.2026: marka „m0.ink”, rodzina w plikach „M0 Ink”, ASCII „m0ink”) ──
+FAMILIA = "M0 Ink"                 # nazwa rodziny w tabeli name (Google Fonts: bez kropki); wariant: FAMILIA + " Punkt"
+PLIK = "M0Ink"                    # PostScript i nazwy plików: M0Ink-Regular, M0InkPunkt-Bold
+MARKA = "m0.ink"                  # w tekstach: opisy, README, strona
+REPO = "https://github.com/Hei33enberg/m0ink-font"
+WYDAWCA = "n0_m0_r3_t3_rS inc."
+COPYRIGHT = f"Copyright 2026 The m0.ink Project Authors ({REPO})"
 LICENCJA = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
             "This license is available with a FAQ at: https://openfontlicense.org")
 D_BOLD = 15                      # pół przyrostu kreski: 70 → 100
@@ -106,16 +111,16 @@ def dane_wagi(dane_reg, waga):
 
 # ── budowa pliku ────────────────────────────────────────────────────────────────────────────────────────────────────
 def nazwy(rodzina, waga, wersja):
-    ps = rodzina.replace(" ", "") + "-" + waga
+    ps = rodzina.replace(FAMILIA, PLIK).replace(" ", "") + "-" + waga
     return {
         "copyright": COPYRIGHT,
         "familyName": rodzina, "styleName": waga,
         "uniqueFontIdentifier": f"{wersja};M0IN;{ps}",
         "fullName": f"{rodzina} {waga}", "psName": ps, "version": f"Version {wersja}",
-        "manufacturer": "m0", "designer": "m0",
-        "description": ("RA Znak — a free open-source typeface built from the m0 logo grammar: one stroke, "
+        "manufacturer": WYDAWCA, "designer": "m0",
+        "description": (f"{MARKA} — a free open-source typeface built from the m0 logo grammar: one stroke, "
                         "only 0/45/90 degree angles, no curves." if "Punkt" not in rodzina else
-                        "RA Znak Punkt — the dot-matrix cut of RA Znak: a dot on the axis of every stroke."),
+                        f"{MARKA} Punkt — the dot-matrix cut of {MARKA}: a dot on the axis of every stroke."),
         "vendorURL": "https://m0.ink", "designerURL": "https://m0.ink/font",
         "licenseDescription": LICENCJA, "licenseInfoURL": "https://openfontlicense.org",
     }, ps
@@ -204,10 +209,10 @@ def _wydaj(wy, wersja="1.000", win=None):
     dane_w = {"Regular": dane_wagi(dane_reg, "Regular"), "Bold": dane_wagi(dane_reg, "Bold")}
     win = win or (1000, 300)
     for wariant in ("", "Punkt"):
-        rodzina = "RA Znak" + (" " + wariant if wariant else "")
+        rodzina = FAMILIA + (" " + wariant if wariant else "")
         for waga in ("Regular", "Bold"):
             dane = dane_w["Regular" if wariant else waga]   # Punkt Bold = te same kropki, większa średnica
-            ps = rodzina.replace(" ", "") + "-" + waga
+            ps = rodzina.replace(FAMILIA, PLIK).replace(" ", "") + "-" + waga
             t = os.path.join(wy, "fonts", "ttf", ps + ".ttf")
             o = os.path.join(wy, "fonts", "otf", ps + ".otf")
             w = os.path.join(wy, "fonts", "webfonts", ps + ".woff2")

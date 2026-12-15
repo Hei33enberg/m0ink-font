@@ -1,0 +1,5 @@
+/* m0.ink (M0 Ink) — SIL Open Font License 1.1 — https://github.com/Hei33enberg/m0ink-font */
+@font-face { font-family: "M0 Ink"; src: url("../fonts/webfonts/M0Ink-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "M0 Ink"; src: url("../fonts/webfonts/M0Ink-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "M0 Ink Punkt"; src: url("../fonts/webfonts/M0InkPunkt-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "M0 Ink Punkt"; src: url("../fonts/webfonts/M0InkPunkt-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }

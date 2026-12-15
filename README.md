@@ -1,13 +1,15 @@
-# RA Znak
+# m0.ink
+
+> Formerly released as “RA Znak” (v1.000, npm `ra-znak`). The typeface was renamed **m0.ink** (family name in the files: **M0 Ink**) in v1.001. Same drawing, new name.
 
 **A free open-source typeface built from the m0 logo grammar.**
 One stroke. Only 0°, 45° and 90°. No curves.
 
-![RA Znak](documentation/hero.png)
+![m0.ink](documentation/hero.png)
 
-RA Znak is drawn from the letters of the m0 logotypes. Every glyph follows the same rules:
+m0.ink is drawn from the letters of the m0 logotypes. Every glyph follows the same rules:
 one stroke weight, horizontal, vertical and 45° lines only, butt ends, square corners or a 45° cut.
-The family has two cuts — **RA Znak** (solid) and **RA Znak Punkt** (dot matrix, a dot on the axis of every stroke) —
+The family has two cuts — **M0 Ink** (solid) and **M0 Ink Punkt** (dot matrix, a dot on the axis of every stroke) —
 each in **Regular** and **Bold**.
 
 ![Character set](documentation/alfabet.png)
@@ -26,39 +28,39 @@ Try it and type your own text: **[m0.ink/font](https://m0.ink/font)**
 ### npm
 
 ```sh
-npm install ra-znak
+npm install m0ink
 ```
 
 ```js
-import "ra-znak/css/ra-znak.css";
+import "m0ink/css/m0ink.css";
 ```
 
 ```css
-h1 { font-family: "RA Znak", sans-serif; font-weight: 700; }
-.counter { font-family: "RA Znak Punkt", monospace; }
+h1 { font-family: "M0 Ink", sans-serif; font-weight: 700; }
+.counter { font-family: "M0 Ink Punkt", monospace; }
 .antenna { font-feature-settings: "ss01"; }
 ```
 
 ### CDN (jsDelivr)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ra-znak@1/css/ra-znak.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/m0ink@1/css/m0ink.css">
 ```
 
 ### Self-host
 
-Download the latest release from [Releases](https://github.com/Hei33enberg/ra-znak/releases/latest), then:
+Download the latest release from [Releases](https://github.com/Hei33enberg/m0ink-font/releases/latest), then:
 
 ```css
 @font-face {
-  font-family: "RA Znak";
-  src: url("RAZnak-Regular.woff2") format("woff2");
+  font-family: "M0 Ink";
+  src: url("M0Ink-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "RA Znak";
-  src: url("RAZnak-Bold.woff2") format("woff2");
+  font-family: "M0 Ink";
+  src: url("M0Ink-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -73,7 +75,7 @@ Desktop: install the files from `fonts/otf` (or `fonts/ttf`).
 | `fonts/ttf` | TrueType, for desktop and Google Fonts |
 | `fonts/otf` | OpenType CFF, for desktop |
 | `fonts/webfonts` | WOFF2, for the web |
-| `css/ra-znak.css` | `@font-face` for all four styles |
+| `css/m0ink.css` | `@font-face` for all four styles |
 | `sources/` | the single source: every glyph described as stroke axes on a grid, plus SVG of each glyph |
 
 ## Build from source
@@ -90,11 +92,10 @@ The grammar (in Polish): [`sources/GRAMATYKA.pl.md`](sources/GRAMATYKA.pl.md).
 
 ## License
 
-RA Znak is licensed under the [SIL Open Font License, Version 1.1](OFL.txt), with Reserved Font Name **“RA Znak”**.
-You can use it for free in personal and commercial work, embed it in apps, documents and websites, and redistribute it.
-You can modify it; a modified version must be released under the OFL and must not use the name “RA Znak”.
+m0.ink (family name in the files: **M0 Ink**) is licensed under the [SIL Open Font License, Version 1.1](OFL.txt), with no Reserved Font Name.
+You can use it for free in personal and commercial work, embed it in apps, documents and websites, redistribute and modify it.
 FAQ: [openfontlicense.org](https://openfontlicense.org).
 
 ---
 
-Made by **[m0](https://m0.ink)**.
+Made by **[n0_m0_r3_t3_rS inc.](https://m0.ink)**.
