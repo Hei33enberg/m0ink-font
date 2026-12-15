@@ -33,7 +33,7 @@ REPO, NPM, CDN = "https://github.com/Hei33enberg/m0ink-font", "m0ink-font", "htt
 
 # ── teksty (pl, en) ──────────────────────────────────────────────────────────────────────────────────────────────────
 S = {
- "nav": [("Idea", "Idea"), ("Znaki", "Glyphs"), ("Języki", "Languages"), ("Siatka", "Grid"), ("Skala", "Scale"), ("Zasady", "Rules"), ("Zastosowania", "Uses"), ("Pliki", "Files")],
+ "nav": [("Idea", "Idea"), ("Znaki", "Glyphs"), ("Języki", "Languages"), ("Siatka", "Grid"), ("Skala", "Scale"), ("Zasady", "Rules"), ("Zastosowania", "Uses"), ("Pliki", "Files"), ("Status", "Status"), ("Dla programistów", "Developers"), ("Historia", "History")],
  "okl_podtytul": ("Księga identyfikacji kroju", "Typeface identity book"),
  "okl_usp": ("Darmowy krój open source zbudowany z gramatyki liter logo m0.", "A free open-source typeface built from the m0 logo grammar."),
  "okl_zasada": ("Jedna kreska. Tylko 0°, 45° i 90°. Zero krzywych.", "One stroke. Only 0°, 45° and 90°. No curves."),
@@ -150,6 +150,32 @@ S = {
  "cite_h": ("Jak cytować", "How to cite"),
  "own_h": ("Wydawca i prawa", "Publisher and rights"),
  "own_p": ("Copyright 2026 The m0.ink Project Authors. Wydawca: " + WYDAWCA + ". Krój powstał z udziałem narzędzi AI (Anthropic Claude); decyzje projektowe i gramatyka należą do zespołu m0.", "Copyright 2026 The m0.ink Project Authors. Publisher: " + WYDAWCA + ". The typeface was made with the help of AI tools (Anthropic Claude); design decisions and the grammar are the m0 team's."),
+
+ "s9": ("9 · Status wydania", "9 · Release status"),
+ "s9_p": ("Stan na 15.12.2026. Każdy wiersz da się sprawdzić pod podanym adresem.", "State on 15 Dec 2026. Every row can be checked at the address given."),
+ "th_what2": ("Co", "What"), "th_state2": ("Stan", "State"), "th_where": ("Gdzie", "Where"),
+ "s10": ("10 · Dla programistów", "10 · For developers"),
+ "s10_p": ("Wszystko, co trzeba, żeby użyć kroju w kodzie albo zbudować go od zera.", "Everything needed to use the typeface in code, or to build it from scratch."),
+ "dv_ff": ("@font-face", "@font-face"), "dv_inst": ("npm i CDN", "npm and CDN"), "dv_vars": ("Zmienne CSS", "CSS variables"),
+ "dv_vars_p": ("Skala z sekcji 5 jako zmienne. Plik: css/m0ink-tokens.css (w paczce npm i w repo).", "The scale of section 5 as variables. File: css/m0ink-tokens.css (in the npm package and the repo)."),
+ "dv_feat": ("Funkcje OpenType", "OpenType features"),
+ "dv_feat_rows": [("kern", "włączone domyślnie; kerning tylko tam, gdzie belka wisi nad pustką", "on by default; kerning only where a bar hangs over empty space"),
+                  ("ss01", "t jako antena; włączenie: font-feature-settings: \"ss01\"", "t as antenna; enable with font-feature-settings: \"ss01\""),
+                  ("mark, ccmp", "automatyczne: znaki łączące siadają na literach, a i j tracą kropkę pod akcentem", "automatic: combining marks attach to letters, and i and j lose their dot under an accent"),
+                  ("cyfry", "wszystkie tabelaryczne (szerokość 395), bez przełącznika", "all figures are tabular (width 395), no switch")],
+ "dv_synth": ("Zawsze font-synthesis: none. Krój ma prawdziwy Bold, więc przeglądarka nie ma czego dorabiać; sztuczne pogrubienie i pochylenie psują kąty 45°.", "Always set font-synthesis: none. The typeface has a real Bold, so the browser has nothing to fake; faux bold and faux italic break the 45° angles."),
+ "dv_build": ("Budowa z generatora", "Building from the generator"),
+ "dv_build_p": ("Każdy glif jest kodem. Ścieżka: m0ink.py (definicje glifów) → eksport-ufo.py → UFO → gftools-builder → TTF. wydanie.py składa z tego samego źródła wszystkie cztery style, OTF i WOFF2.", "Every glyph is code. The path: m0ink.py (glyph definitions) → eksport-ufo.py → UFO → gftools-builder → TTF. wydanie.py builds all four styles, OTF and WOFF2 from the same source."),
+ "dv_gen": ("Jak wygląda glif", "What a glyph looks like"),
+ "dv_gen_p": ("Glif to osie kresek na siatce 35. Skrypt łączy je w bryłę (skia-pathops) i tnie do szerokości; kąty inne niż 0, 45 i 90° kończą się błędem.", "A glyph is stroke axes on a grid of 35. The script merges them into one solid (skia-pathops) and clips to the width; any angle other than 0, 45 or 90° raises an error."),
+ "dv_api": [("rect(x0, y0, x1, y1)", "prostokąt: pion, poziom, belka", "rectangle: stem, bar"), ("stroke(punkty)", "kreska po osi, narożniki w ostry kąt, końce ucięte", "stroke along an axis, mitred corners, butt ends"),
+            ("diag(a, b)", "kreska 45° z cięciem poziomym na końcach", "45° stroke with horizontal cuts at both ends"), ("kopia(…), akc(…)", "wariant litery, litera z akcentem z tych samych kresek", "a letter variant, a letter with an accent from the same strokes")],
+ "dv_test": ("Sprawdzanie", "Checks"),
+ "s11": ("11 · Historia wersji", "11 · Version history"),
+ "th_ver": ("Wersja", "Version"), "th_date": ("Data", "Date"), "th_chg": ("Zmiany", "Changes"),
+ "ver_font": ("Krój (wersja w plikach)", "Typeface (version inside the files)"), "ver_npm": ("Paczka npm m0ink-font", "npm package m0ink-font"),
+ "docnote": ("Ta księga jest złożona samym M0 Ink (Regular i Bold). Wyjątki: bloki kodu i przykłady krojów towarzyszących. To wyjątek dla dokumentu o samym kroju: w produktach tekst ciągły idzie w kroju tekstowym.", "This book is set in M0 Ink itself (Regular and Bold). Exceptions: code blocks and the companion-face examples. That is an exception for a document about the typeface itself: in products, running text goes in a text face."),
+ "good": ("DOBRZE", "GOOD"), "bad": ("ŹLE", "BAD"),
  "foot": ("Księga C.I. kroju m0.ink · wersja kroju " + WERSJA + " · " + DATA, "m0.ink typeface identity book · font version " + WERSJA + " · " + DATA),
  "grp": {"lu": ("Wersaliki łacińskie", "Latin capitals"), "ll": ("Minuskuły łacińskie", "Latin lowercase"), "cu": ("Cyrylica — wersaliki", "Cyrillic capitals"), "cl": ("Cyrylica — minuskuły", "Cyrillic lowercase"),
          "num": ("Cyfry", "Figures"), "pun": ("Interpunkcja", "Punctuation"), "cur": ("Waluty", "Currencies"), "sym": ("Symbole, strzałki i matematyka", "Symbols, arrows and math"),
@@ -321,21 +347,67 @@ css_snip = ('@font-face {\n  font-family: "M0 Ink";\n  src: url("M0Ink-Regular.w
             'h1 { font-family: "M0 Ink", sans-serif; font-weight: 700; }\n.antenna { font-feature-settings: "ss01"; }')
 npm_snip = f'npm install {NPM}\nimport "{NPM}/css/m0ink.css";\n\n<link rel="stylesheet" href="{CDN}">'
 
-nav_ids = ["idea", "znaki", "jezyki", "siatka", "skala", "zasady", "uzycie", "pliki"]
+
+NPMV = "1.0.4"
+def _lnk(u): return f'<a href="{u}">{esc(u.replace("https://", ""))}</a>' if u else "—"
+ST = [
+ ("Repozytorium", "Repository", "publiczne, gałąź main: źródła, pliki, księga w docs/", "public, main branch: sources, files, book in docs/", REPO, 0),
+ ("Wydanie", "Release", "v1.001 — pierwsze wydanie pod nazwą m0.ink; v1.000 to wydanie pod poprzednią nazwą, zostawione jako historia", "v1.001 — first release under the name m0.ink; v1.000 is the release under the previous name, kept as history", REPO + "/releases/tag/v1.001", 0),
+ ("npm", "npm", f"{NPM} {NPMV}. Nazwa „m0ink” jest zablokowana przez npm (zbyt podobna do pakietu „ink”), a przedrostek @m0ink wymagałby osobnej organizacji. Paczka pod poprzednią nazwą jest oznaczona jako przestarzała.", f"{NPM} {NPMV}. The name “m0ink” is blocked by npm (too similar to the package “ink”), and an @m0ink scope would need a separate organisation. The package under the previous name is deprecated.", "https://www.npmjs.com/package/" + NPM, 0),
+ ("CDN jsDelivr", "jsDelivr CDN", "działa: CSS i woff2 odpowiadają 200", "working: the CSS and woff2 files answer 200", CDN, 0),
+ ("Google Fonts", "Google Fonts", "zgłoszone 15.12.2026 jako „Add M0 Ink”; stan: otwarte, czeka na recenzję (bez komentarzy). M0 Ink Punkt zgłosimy osobno, po przyjęciu pierwszej rodziny.", "submitted on 15 Dec 2026 as “Add M0 Ink”; state: open, awaiting review (no comments). M0 Ink Punkt will be submitted separately once the first family is accepted.", "https://github.com/google/fonts/issues/11723", 0),
+ ("Fontbakery i OTS", "Fontbakery and OTS", "fontbakery 1.1.0, profil Google Fonts: 0 FAIL na plikach obu rodzin; OTS przechodzi na 12 z 12 plików (TTF, OTF, WOFF2)", "fontbakery 1.1.0, Google Fonts profile: 0 FAIL on the files of both families; OTS passes on 12 of 12 files (TTF, OTF, WOFF2)", "", 0),
+ ("Nazwa", "Name", "namecheck.fontdata.com: brak fontu o nazwie „M0 Ink” (sprawdzone 15.12.2026)", "namecheck.fontdata.com: no font by the name “M0 Ink” (checked 15 Dec 2026)", "https://namecheck.fontdata.com/?q=M0%20Ink", 0),
+ ("Licencja", "License", "SIL Open Font License 1.1, bez Reserved Font Name", "SIL Open Font License 1.1, with no Reserved Font Name", "https://openfontlicense.org", 0),
+ ("Wydawca i prawa", "Publisher and rights", "n0_m0_r3_t3_rS inc.; copyright „The m0.ink Project Authors”; udział narzędzi AI ujawniony w zgłoszeniu do Google Fonts", "n0_m0_r3_t3_rS inc.; copyright “The m0.ink Project Authors”; the use of AI tools is disclosed in the Google Fonts submission", "", 0),
+ ("Strona m0.ink/font", "Page m0.ink/font", "gotowa (podgląd, pole „wpisz tekst”, pobieranie), czeka na wydanie: m0.ink wskazuje dziś na parking rejestratora", "ready (preview, type tester, download), waiting to be published: m0.ink points to the registrar's parking page today", "", 1),
+ ("Promocja", "Promotion", "plan i teksty gotowe po angielsku; niczego nie opublikowano na kontach społecznościowych", "plan and texts ready in English; nothing has been posted on social accounts", "", 1),
+]
+status_html = "".join(f'<tr><td><b>{esc(lang2(a, b_))}</b></td><td>{esc(lang2(c, d))}</td><td>{_lnk(u)}</td></tr>' for a, b_, c, d, u, intern in ST if not (A.publiczna and intern))
+VER_FONT = [
+ ("1.001", "2026-12-15", "Nazwa m0.ink (rodzina „M0 Ink”), licencja OFL 1.1 bez Reserved Font Name, wydawca n0_m0_r3_t3_rS inc.; źródła w układzie Google Fonts (UFO + config.yaml); księga C.I.", "Name m0.ink (family “M0 Ink”), OFL 1.1 license with no Reserved Font Name, publisher n0_m0_r3_t3_rS inc.; sources in the Google Fonts layout (UFO + config.yaml); the identity book."),
+ ("1.000", "2026-12-15", "Pierwsze wydanie publiczne (pod poprzednią nazwą): 424 znaki, GF Latin Kernel i Core komplet, Bold dla obu rodzin, kotwice akcentów (mark, ccmp), metryki Google Fonts, TTF, OTF i WOFF2, npm i CDN.", "First public release (under the previous name): 424 characters, GF Latin Kernel and Core complete, Bold for both families, accent anchors (mark, ccmp), Google Fonts metrics, TTF, OTF and WOFF2, npm and CDN."),
+ ("0.300", "2026-12-09", "Punkt jako krój wyświetlacza: liczby, stany i dioda; rozmiary od 17 px.", "Punkt as the display face: numbers, states and the LED; sizes from 17 px."),
+ ("0.200", "2026-12-07", "Punkt: m M w W ш Ш щ Щ w osi (9 kolumn kropek); przegląd 26 języków, Ø ø i akcent U+0301.", "Punkt: m M w W ш Ш щ Щ on the axis (9 columns of dots); review of 26 languages, Ø ø and the accent U+0301."),
+ ("0.100", "2026-12-06", "Pierwszy alfabet z gramatyki liter logo: łacina, cyrylica ru, uk, mn, waluty i typografia; odmiana Punkt i ss01 (t jako antena); 303 znaki.", "The first alphabet from the logo letter grammar: Latin, Cyrillic ru, uk, mn, currencies and typography; the Punkt cut and ss01 (t as antenna); 303 characters."),
+]
+VER_NPM = [
+ ("1.0.4", "2026-12-15", "Zmienne CSS (css/m0ink-tokens.css), sekcje Status, Dla programistów i Historia w księdze.", "CSS variables (css/m0ink-tokens.css), the Status, For developers and History sections of the book."),
+ ("1.0.3", "2026-12-15", "Czyszczenie źródeł i dokumentacji z poprzedniej nazwy; generator m0ink.py.", "Sources and docs cleaned of the previous name; the generator is m0ink.py."),
+ ("1.0.2", "2026-12-15", "README z obrazami po bezwzględnych adresach, księga C.I. w docs/.", "README with absolute image URLs, the identity book in docs/."),
+ ("1.0.1", "2026-12-15", "Pierwsza wersja pod nazwą m0ink-font: CSS, WOFF2, licencja.", "First version under the name m0ink-font: CSS, WOFF2, license."),
+]
+def _vt(rows): return "".join(f'<tr><td class="mono"><b>{v}</b></td><td class="mono">{d}</td><td>{esc(lang2(pl, en))}</td></tr>' for v, d, pl, en in rows)
+ver_font_html, ver_npm_html = _vt(VER_FONT), _vt(VER_NPM)
+tok = ""
+for cand in (os.path.join(KROJ, "project", "m0ink-tokens.css"), os.path.join(TU, "..", "..", "css", "m0ink-tokens.css"), os.path.join(TU, "..", "css", "m0ink-tokens.css")):
+    if os.path.exists(cand): tok = open(cand, encoding="utf-8").read(); break
+GEN_SNIP = ('g("H", "H", 430).rect(0, 0, 70, 670).rect(360, 0, 430, 670).rect(0, 300, 430, 370)\\n'
+            'g("O", "O", 430).stroke([(135, 635), (295, 635), (395, 535), (395, 135), (295, 35), (135, 35), (35, 135), (35, 535)], closed=True)\\n'
+            'g("K", "K", 430).rect(0, 0, 70, 670).diag((35, 335), (370, 670)).diag((35, 335), (370, 0))').replace("\\n", "\n")
+BUILD_SNIP = ("git clone https://github.com/Hei33enberg/m0ink-font && cd m0ink-font\npython -m venv .venv && .venv/Scripts/activate      # Linux/macOS: source .venv/bin/activate\n"
+              "pip install -r requirements.txt gftools\n\npython sources/narzedzia/eksport-ufo.py sources 979 250   # m0ink.py -> sources/M0Ink-*.ufo\n"
+              "gftools-builder sources/config.yaml                  # UFO -> fonts/ttf/M0Ink-Regular.ttf, M0Ink-Bold.ttf\npython sources/narzedzia/wydanie.py .                # all four styles -> fonts/ttf, otf, webfonts")
+TEST_SNIP = ("fontbakery check-googlefonts fonts/ttf/M0Ink-Regular.ttf fonts/ttf/M0Ink-Bold.ttf\npython -c \"import ots; print(ots.sanitize('fonts/webfonts/M0Ink-Bold.woff2', capture_output=True).returncode)\"   # 0 = OK")
+feat_html = "".join(f'<tr><td class="mono"><b>{a}</b></td><td>{esc(lang2(b_, c))}</td></tr>' for a, b_, c in S["dv_feat_rows"])
+api_html = "".join(f'<tr><td class="mono"><b>{esc(a)}</b></td><td>{esc(lang2(b_, c))}</td></tr>' for a, b_, c in S["dv_api"])
+tw_snip = "// tailwind.config.js\nmodule.exports = { theme: { extend: { fontFamily: {\n  m0ink: ['\"M0 Ink\"', 'sans-serif'],\n  punkt: ['\"M0 Ink Punkt\"', 'monospace'],\n} } } };"
+
+nav_ids = ["idea", "znaki", "jezyki", "siatka", "skala", "zasady", "uzycie", "pliki", "status", "dev", "historia"]
 nav_html = "".join(f'<a href="#{i}">{esc(n[0 if L=="pl" else 1])}</a>' for i, n in zip(nav_ids, S["nav"]))
 do_dn = [("do", t("do1"), f'<p class="d1">{esc(t("lorem"))}</p>'),
          ("dn", t("dn1"), f'<p class="d1 x1">{esc(t("lorem"))}</p>'), ("dn", t("dn2"), f'<p class="d1 x2">{esc(t("lorem"))}</p>'), ("dn", t("dn3"), f'<p class="d1 x3">{esc(t("lorem"))}</p>'),
          ("dn", t("dn4"), f'<p class="d1 x4">{esc(t("lorem"))}</p>'), ("dn", t("dn5"), f'<p class="d1 x5">{esc(t("lorem"))}</p>'), ("dn", t("dn6"), f'<p class="d1 x6">{esc(t("lorem"))}</p>'),
          ("dn", t("dn7"), f'<p class="d7">{(esc(t("lorem_long")) + " ") * 4}</p>'),
          ("do", t("do2"), f'<p class="d2">{esc(t("m_btn1"))} · {esc(t("m_btn2"))} · {esc(t("m_ph_l"))}</p>'), ("do", t("do3"), '<p class="d3">1 024</p>')]
-dd_html = "".join(f'<div class="dd {k}"><div class="ex">{ex}</div><div class="cap"><b>{"✓" if k == "do" else "✗"}</b> {esc(cap)}</div></div>' for k, cap, ex in do_dn)
+dd_html = "".join(f'<div class="dd {k}"><div class="ex">{ex}</div><div class="cap"><b>{esc(t("good") if k == "do" else t("bad"))}</b> {esc(cap)}</div></div>' for k, cap, ex in do_dn)
 
 HTML = open(os.path.join(TU, "ksiega-ci.tpl.html"), encoding="utf-8").read()
 rep = {
  "%%LANG%%": L, "%%FONTS%%": fonts_css, "%%MARKA%%": MARKA, "%%FAMILIA%%": FAMILIA, "%%PUNKT%%": PUNKT, "%%WERSJA%%": WERSJA, "%%DATA%%": DATA, "%%WYDAWCA%%": WYDAWCA,
  "%%NAV%%": nav_html, "%%LOGOS%%": logo_html, "%%TAB%%": tab_html, "%%GF%%": gf_rows, "%%LANGROWS%%": lang_rows, "%%ANAT%%": anat_lines, "%%MET%%": met_html, "%%GRIDIMGS%%": grid_imgs,
  "%%WID%%": wid_html, "%%KER%%": ker_html, "%%ACC%%": acc_demo, "%%KONT%%": kont_html, "%%SC%%": sc_html, "%%SPC%%": spc_html, "%%MIN%%": min_html, "%%DD%%": dd_html,
- "%%CSS%%": esc(css_snip), "%%NPM%%": esc(npm_snip), "%%CITE%%": esc(cite_txt), "%%BIB%%": esc(bib), "%%REPO%%": REPO, "%%NZ%%": str(N_ZNAKOW),
+ "%%CSS%%": esc(css_snip), "%%STATUS%%": status_html, "%%VERFONT%%": ver_font_html, "%%VERNPM%%": ver_npm_html, "%%TOK%%": esc(tok), "%%GENS%%": esc(GEN_SNIP), "%%BUILDS%%": esc(BUILD_SNIP), "%%TESTS%%": esc(TEST_SNIP), "%%FEAT%%": feat_html, "%%API%%": api_html, "%%TW%%": esc(tw_snip), "%%NPM%%": esc(npm_snip), "%%CITE%%": esc(cite_txt), "%%BIB%%": esc(bib), "%%REPO%%": REPO, "%%NZ%%": str(N_ZNAKOW),
  "%%FMT1%%": esc(S["fmt"][0][1 if L=="pl" else 2]), "%%FMT2%%": esc(S["fmt"][1][1 if L=="pl" else 2]), "%%FMT3%%": esc(S["fmt"][2][1 if L=="pl" else 2]),
  "%%BRAK%%": " ".join(sorted(brak_all - {"\ua95f"})),
 }

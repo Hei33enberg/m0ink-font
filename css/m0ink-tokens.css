@@ -1,0 +1,26 @@
+/* m0.ink (M0 Ink) — zmienne CSS skali typograficznej (księga C.I., sekcja 5). SIL Open Font License 1.1 */
+:root {
+  --m0ink-font: "M0 Ink", system-ui, sans-serif;
+  --m0ink-font-punkt: "M0 Ink Punkt", ui-monospace, monospace;
+
+  --m0ink-size-display: 96px;  --m0ink-lh-display: 1;
+  --m0ink-size-h1: 64px;       --m0ink-lh-h1: 1.06;
+  --m0ink-size-h2: 40px;       --m0ink-lh-h2: 1.1;
+  --m0ink-size-h3: 28px;       --m0ink-lh-h3: 1.15;
+  --m0ink-size-h4: 20px;       --m0ink-lh-h4: 1.2;
+  --m0ink-size-text: 16px;     --m0ink-lh-text: 1.5;     /* minimum dla tekstu na ekranie: x-height >= 6 px */
+  --m0ink-size-label: 12px;    --m0ink-lh-label: 1.25;   /* WERSALIKI, Bold */
+  --m0ink-tracking-label: 0.08em;                        /* tekst i nagłówki: 0, nigdy ujemne */
+
+  --m0ink-punkt-sm: 1.0625rem; /* 17 px — poniżej kropki tracą otwory */
+  --m0ink-punkt-md: 1.875rem;  /* 30 px */
+  --m0ink-punkt-lg: 4.25rem;   /* 68 px — jedna liczba na widok */
+}
+.m0ink        { font-family: var(--m0ink-font); font-synthesis: none; font-kerning: normal; }
+.m0ink-bold   { font-weight: 700; }
+.m0ink-label  {
+  font-weight: 700; font-size: var(--m0ink-size-label);
+  letter-spacing: var(--m0ink-tracking-label); text-transform: uppercase;
+}
+.m0ink-punkt  { font-family: var(--m0ink-font-punkt); font-synthesis: none; }
+.m0ink-antenna { font-feature-settings: "ss01"; }   /* t jako antena */
