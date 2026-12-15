@@ -1,0 +1,14 @@
+{
+  "name": "ra-znak",
+  "version": "1.0.0",
+  "description": "RA Znak — a free open-source typeface built from the m0 logo grammar. One stroke, only 0/45/90 degrees, no curves. Solid and dot-matrix cuts, Regular and Bold, Latin and Cyrillic.",
+  "style": "css/ra-znak.css",
+  "main": "css/ra-znak.css",
+  "files": ["css/", "fonts/webfonts/", "OFL.txt", "README.md"],
+  "keywords": ["font", "typeface", "webfont", "woff2", "ofl", "open-source-font", "geometric", "dot-matrix", "cyrillic", "latin", "display", "m0"],
+  "homepage": "https://m0.ink/font",
+  "repository": { "type": "git", "url": "git+https://github.com/Hei33enberg/ra-znak.git" },
+  "bugs": { "url": "https://github.com/Hei33enberg/ra-znak/issues" },
+  "author": "m0 (https://m0.ink)",
+  "license": "OFL-1.1"
+}

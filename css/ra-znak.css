@@ -1,0 +1,5 @@
+/* RA Znak — SIL Open Font License 1.1 — https://github.com/Hei33enberg/ra-znak */
+@font-face { font-family: "RA Znak"; src: url("../fonts/webfonts/RAZnak-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "RA Znak"; src: url("../fonts/webfonts/RAZnak-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "RA Znak Punkt"; src: url("../fonts/webfonts/RAZnakPunkt-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "RA Znak Punkt"; src: url("../fonts/webfonts/RAZnakPunkt-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
