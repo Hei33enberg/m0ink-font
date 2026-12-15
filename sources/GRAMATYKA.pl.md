@@ -1,4 +1,4 @@
-# Gramatyka kroju RA Znak (D43.404) — spisana z liter logo, zanim powstał pierwszy glif
+# Gramatyka kroju m0.ink (D43.404) — spisana z liter logo, zanim powstał pierwszy glif
 
 Źródło jedyne: wektory logo w RADS, nie PNG.
 - `systemy/mot/project/assets/Znak/mot3r-na-bieli.svg` (m꥟†3R, kanon v4) — litery **m, †, 3, R** i słońce **꥟**

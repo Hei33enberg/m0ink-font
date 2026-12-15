@@ -5,7 +5,7 @@ Jeden plik HTML, kroje osadzone (działa offline), druk A4 poziomo. Wszystko, co
 tablica znaków z cmap, szerokości z hmtx, pokrycie GF z list glyphsets, kontrasty WCAG ze wzoru, pokrycie 26 języków z project/pokrycie.json.
 
 Użycie:
-  python systemy/kroj/narzedzia/ksiega-ci.py --fonty C:/Users/Public/FONT-RA-ZNAK/build/fonts --wy <plik.html> [--lang pl|en] [--publiczna] [--pdf <plik.pdf>]
+  python systemy/kroj/narzedzia/ksiega-ci.py --fonty <katalog z fonts/ttf i fonts/webfonts> --wy <plik.html> [--lang pl|en] [--publiczna] [--pdf <plik.pdf>]
   --publiczna  bez logotypów grupy (wersja do publicznego repo)
 """
 import argparse, base64, html, io, json, math, os, re, sys, unicodedata
@@ -17,12 +17,12 @@ KROJ = os.path.dirname(TU)
 SYSTEMY = os.path.dirname(KROJ)
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--fonty", default="C:/Users/Public/FONT-RA-ZNAK/build/fonts")
+ap.add_argument("--fonty", required=True)
 ap.add_argument("--wy", required=True)
 ap.add_argument("--lang", default="pl", choices=["pl", "en"])
 ap.add_argument("--publiczna", action="store_true")
 ap.add_argument("--pdf")
-ap.add_argument("--glyphsets", default="C:/Users/Public/FONT-RA-ZNAK/ref")
+ap.add_argument("--glyphsets", default=os.path.join(TU, "glyphsets"))   # listy GF Latin Kernel / Core (googlefonts/glyphsets, OFL)
 A = ap.parse_args()
 L = A.lang
 
@@ -37,7 +37,7 @@ S = {
  "okl_podtytul": ("Księga identyfikacji kroju", "Typeface identity book"),
  "okl_usp": ("Darmowy krój open source zbudowany z gramatyki liter logo m0.", "A free open-source typeface built from the m0 logo grammar."),
  "okl_zasada": ("Jedna kreska. Tylko 0°, 45° i 90°. Zero krzywych.", "One stroke. Only 0°, 45° and 90°. No curves."),
- "okl_wczesniej": ("Do 15.12.2026 wydany jako „RA Znak” (v1.000). Rysunek ten sam, nazwa nowa.", "Released as “RA Znak” (v1.000) until 15 Dec 2026. Same drawing, new name."),
+ "okl_wczesniej": ("", ""),
  "okl_czesc": ("C.I. grupy · część typograficzna", "Corporate identity · typography"),
  "s1": ("1 · Idea", "1 · Idea"),
  "s1_p": ("Krój nie został narysowany — został spisany. Z dwóch logotypów wyciągnęliśmy reguły i dopiero potem powstała pierwsza litera. Każdy glif to kilka linii osi kreski na siatce, a plik kroju powstaje z jednego skryptu.",

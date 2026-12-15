@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Eksport źródeł m0.ink (M0 Ink) do UFO — wymóg repo Google Fonts (źródła + sources/config.yaml, budowanie gftools-builder).
 
-Źródło prawdy nadal jest generator (kroj-ra-znak.py); UFO to jego zrzut dla narzędzi (Glyphs/RoboFont/fontmake):
+Źródło prawdy nadal jest generator (m0ink.py); UFO to jego zrzut dla narzędzi (Glyphs/RoboFont/fontmake):
 kontury, szerokości, unicody, kotwice w feature „mark” (features.fea), metryki i nazwy z wydanie.py.
 
   python systemy/kroj/narzedzia/eksport-ufo.py <katalog-sources>      → M0Ink-Regular.ufo, M0Ink-Bold.ufo, config.yaml

@@ -1,7 +1,5 @@
 # m0.ink
 
-> Formerly released as “RA Znak” (v1.000, npm `ra-znak`). The typeface was renamed **m0.ink** (family name in the files: **M0 Ink**) in v1.001. Same drawing, new name. npm package: `m0ink-font`.
-
 **A free open-source typeface built from the m0 logo grammar.**
 One stroke. Only 0°, 45° and 90°. No curves.
 

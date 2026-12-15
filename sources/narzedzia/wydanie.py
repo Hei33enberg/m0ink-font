@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Wydanie publiczne kroju m0.ink / M0 Ink (OFL 1.1 bez RFN, 15.12.2026; do 15.12 „RA Znak”) — z tego samego źródła co kroj-ra-znak.py.
+"""Wydanie publiczne kroju m0.ink / M0 Ink (OFL 1.1 bez RFN, 15.12.2026) — z tego samego źródła co m0ink.py.
 
 Uruchomienie:  python systemy/kroj/narzedzia/wydanie.py <katalog-wyjścia> [--wersja 1.000]
 Wynik:         <wy>/fonts/ttf/*.ttf · <wy>/fonts/otf/*.otf · <wy>/fonts/webfonts/*.woff2
@@ -24,7 +24,7 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.otlLib.builder import buildStatTable
 
 TU = os.path.dirname(os.path.abspath(__file__))
-_spec = importlib.util.spec_from_file_location("kroj", os.path.join(TU, "kroj-ra-znak.py"))
+_spec = importlib.util.spec_from_file_location("kroj", os.path.join(TU, "m0ink.py"))
 K = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(K)
 
 # ── NAZWA KROJU — jedyne miejsce (decyzja general@ 15.12.2026: marka „m0.ink”, rodzina w plikach „M0 Ink”, ASCII „m0ink”) ──
@@ -132,7 +132,7 @@ def zbuduj(dane, cmap, rodzina, waga, wersja, ttf, sciezka, punkt=False, win=(10
     r = PUNKT_R_BOLD if waga == "Bold" else K.PUNKT_R
     for nazwa in order:
         adv, kont = dane[nazwa]
-        if punkt and nazwa in K.TROJNOGI:               # bryła 630, nieparzyste kolumny (jak w kroj-ra-znak.py)
+        if punkt and nazwa in K.TROJNOGI:               # bryła 630, nieparzyste kolumny (jak w m0ink.py)
             t = K.trojnog_punkt(K.G[nazwa]); adv, kont = t.W + 2 * K.BOK, K.kontury(t)
         if punkt and kont:
             pkt = K.kropki(kont)

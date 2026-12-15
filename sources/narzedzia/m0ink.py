@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Krój RA Znak (D43.404) — jedno źródło: glify opisane osiami kresek na siatce (gramatyka: systemy/kroj/GRAMATYKA.md).
+"""Krój m0.ink (D43.404) — jedno źródło: glify opisane osiami kresek na siatce (gramatyka: systemy/kroj/GRAMATYKA.md).
 
-Uruchomienie:  python systemy/kroj/narzedzia/kroj-ra-znak.py [ścieżka-planszy.html]
+Uruchomienie:  python systemy/kroj/narzedzia/m0ink.py [ścieżka-planszy.html]
 Wynik:         systemy/kroj/project/glify/*.svg   — każdy glif w wektorze na siatce 35 (pół kreski)
-               systemy/kroj/project/fonts/RAZnak-Regular.otf i .woff2 — CFF + COLR/CPAL (słońce ꥟) + kern
+               systemy/kroj/project/fonts/<nazwa produktowa>-Regular.otf i .woff2 — CFF + COLR/CPAL (słońce ꥟) + kern
                systemy/kroj/project/glify.json    — spis: nazwa, znak, szerokość
                plansza HTML (opcjonalnie) — cały alfabet, pangramy, słowa marek, czerń i biel, duży i mały stopień
 Wymaga: fontTools, skia-pathops (suma brył).
@@ -18,6 +18,11 @@ from fontTools.colorLib.builder import buildCOLR, buildCPAL
 
 TU = os.path.dirname(os.path.abspath(__file__))
 KROJ = os.path.dirname(TU)
+# nazwa rodziny w plikach PRODUKTOWYCH (project/fonts/*): z project/nazwy-produktowe.json (jest tylko w RADS, bo produkty grupy wołają te pliki
+# po dotychczasowych nazwach); bez pliku — nazwa publiczna.
+try: NAZ = json.load(open(os.path.join(KROJ, "project", "nazwy-produktowe.json"), encoding="utf-8"))["rodzina"]
+except (OSError, KeyError, ValueError): NAZ = "M0 Ink"
+NAZ_PLIK = NAZ.replace(" ", "")
 RADS = os.path.dirname(os.path.dirname(KROJ))
 OUT = os.path.join(KROJ, "project")
 
@@ -556,7 +561,7 @@ def MARK_FEA(dane, bold=False, d_bold=15):
 # m M w W ш Ш щ Щ mają z logo bryłę 670 i nogi na osiach 35 · 335 · 635. Kolumny kropek leżą na 35 + 70 k, więc 670 daje
 # PARZYSTE 10 kolumn: prawa noga ucieka na 665, środkowa na 315 — środkowa noga nie leży w osi (światła 3 | 4 kropki).
 # W odmianie Punkt te glify dostają bryłę 630 = NIEPARZYSTE 9 kolumn (35 · 315 · 595), oś 315, światła 3 | 3.
-# Każde światło węższe o 20; nogi i belki te same. RA Znak (surowy) zostaje 1:1 z logo — tam m jest symetryczne (oś 335).
+# Każde światło węższe o 20; nogi i belki te same. wersja surowa zostaje 1:1 z logo — tam m jest symetryczne (oś 335).
 TROJNOGI = ["m", "M", "w", "W", u(0x448), u(0x428), u(0x449), u(0x429)]
 
 def _trojnog_x(x):
@@ -672,7 +677,7 @@ def svg_glifu(nazwa, znak, adv, kont, tarcza=False):
     if tarcza:
         cx, cy, r = TARCZA; t = f'<circle cx="{cx + BOK}" cy="{-cy}" r="{r}" fill="#20c568"/>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-y1} {adv} {y1 - y0}" width="{adv / 4}" height="{(y1 - y0) / 4}">'
-            f'<title>RA Znak — {nazwa} {znak.replace("&", "&amp;").replace("<", "&lt;")}</title>'
+            f'<title>{NAZ} — {nazwa} {znak.replace("&", "&amp;").replace("<", "&lt;")}</title>'
             f'<style>.s{{stroke:#ccd;stroke-width:1}}.g{{stroke:#99a}}.l{{stroke:#f04a41;stroke-width:2}}</style>'
             f'<rect x="0" y="{-y1}" width="{adv}" height="{y1 - y0}" fill="#fff"/>{"".join(siatka)}{linie}{t}'
             f'<path d="{d}" fill="#000" fill-rule="nonzero"/></svg>\n')
@@ -749,8 +754,8 @@ def zbierz():
     return dane, cmap, spis
 
 def zbuduj(dane, cmap, wariant=""):
-    """wariant "" = RA Znak (surowy, z liter logo) · "Punkt" = RA Znak Punkt (matryca punktowa: lata 90 + Nothing, D43.405)"""
-    rodzina = "RA Znak" + (" " + wariant if wariant else "")
+    """wariant "" = krój surowy (z liter logo) · "Punkt" = jego matryca punktowa (matryca punktowa: lata 90 + Nothing, D43.405)"""
+    rodzina = NAZ + (" " + wariant if wariant else "")
     ps = rodzina.replace(" ", "") + "-Regular"
     order = list(dane.keys()) + ["uniA95F.tarcza", "uniA95F.pierscien"]
     cs, hm = {}, {}
@@ -773,7 +778,7 @@ def zbuduj(dane, cmap, wariant=""):
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(cmap)
     opis = ("Krój z liter logo m꥟†3R i m꥟sADD (D43.404)." if not wariant else
-            "Matryca punktowa kroju RA Znak: kropka na osi każdej kreski (D43.404, D43.405).") + " Propozycja."
+            "Matryca punktowa kroju: kropka na osi każdej kreski (D43.404, D43.405).") + " Propozycja."
     fb.setupCFF(ps, {"FullName": rodzina + " Regular", "FamilyName": rodzina, "Weight": "Regular"}, cs, {})
     fb.setupHorizontalMetrics(hm)
     fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
@@ -866,7 +871,7 @@ def plansza(sciezka, woff2, woff2p, spis):
         w = "".join(f'<tr><td>{j}</td><td>{v["znakow_roznych"]}</td><td>{v["RA"]}</td><td>{v["RA_wystapien_proc"]} %</td><td>{v["P2"]}</td><td>{v["P3"]}</td>'
                     f'<td>{", ".join(v["pismo_zapasowe"]) or "—"}</td><td>{v["EMOJI"]}</td><td>{E(v["BRAK"]) or "0"}</td></tr>' for j, v in pok["jezyki"].items())
         return (f'<section class="pole czern"><p class="et">POKRYCIE 26 JĘZYKÓW APKI (automat systemy/kroj/narzedzia/pokrycie.py · {E(pok["zrodlo"])})</p>'
-                f'<table class="pok"><tr><th>język</th><th>znaki</th><th>RA Znak</th><th>% wystąpień w RA</th><th>piętro 2</th><th>piętro 3</th><th>pismo zapasowe</th><th>emoji</th><th>BRAK</th></tr>{w}</table></section>')
+                f'<table class="pok"><tr><th>język</th><th>znaki</th><th>w kroju</th><th>% wystąpień w kroju</th><th>piętro 2</th><th>piętro 3</th><th>pismo zapasowe</th><th>emoji</th><th>BRAK</th></tr>{w}</table></section>')
     def fale():
         """† z logo + fale 45° z kropek co 70 (antena dipolowa w stanie „nadaje”)"""
         o = ['<rect x="-35" y="-190" width="70" height="380" fill="#fff"/><rect x="-140" y="-120" width="280" height="70" fill="#fff"/>']
@@ -879,17 +884,17 @@ def plansza(sciezka, woff2, woff2p, spis):
     siatka = "".join(f'<figure><img src="{data_uri(open(os.path.join(OUT, 'glify', plik(x['nazwa'], x['znak'])), encoding='utf-8').read())}" alt=""><figcaption>{E(x["znak"]) + (" ss01" if x["unicode"] == "ss01" else "")}</figcaption></figure>' for x in spis if x["posuw"] and x.get("uwaga") != "alias" and os.path.exists(os.path.join(OUT, "glify", plik(x["nazwa"], x["znak"]))))
     html = f"""<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLANSZA — krój RA Znak i RA Znak Punkt (D43.404, D43.405)</title>
+<title>PLANSZA — krój {NAZ} i {NAZ} Punkt (D43.404, D43.405)</title>
 <style>
-@font-face{{font-family:"RA Znak";src:url(data:font/woff2;base64,{b64}) format("woff2");font-display:block}}
-@font-face{{font-family:"RA Znak Punkt";src:url(data:font/woff2;base64,{b64p}) format("woff2");font-display:block}}
-@font-palette-values --mot3r{{font-family:"RA Znak";base-palette:1}}
-@font-palette-values --mot3rp{{font-family:"RA Znak Punkt";base-palette:1}}
+@font-face{{font-family:"{NAZ}";src:url(data:font/woff2;base64,{b64}) format("woff2");font-display:block}}
+@font-face{{font-family:"{NAZ} Punkt";src:url(data:font/woff2;base64,{b64p}) format("woff2");font-display:block}}
+@font-palette-values --mot3r{{font-family:"{NAZ}";base-palette:1}}
+@font-palette-values --mot3rp{{font-family:"{NAZ} Punkt";base-palette:1}}
 :root{{--czern:#000;--biel:#fff}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:#000;color:#fff;font:14px/1.5 ui-monospace,Consolas,monospace}}
 header{{padding:40px 48px 24px}}
-header h1{{font:400 64px/1 "RA Znak";margin:0 0 16px}}
+header h1{{font:400 64px/1 "{NAZ}";margin:0 0 16px}}
 header p{{margin:4px 0;color:#aaa;max-width:1100px}}
 .porownanie{{display:grid;grid-template-columns:1fr 1fr;gap:0}}
 .porownanie div{{padding:28px 48px}}
@@ -899,14 +904,14 @@ header p{{margin:4px 0;color:#aaa;max-width:1100px}}
 .czern{{background:#000;color:#fff}}
 .biel{{background:#fff;color:#000}}
 .et{{margin:28px 0 6px;font-size:11px;letter-spacing:.2em;opacity:.55}}
-.k{{font-family:"RA Znak";margin:0;font-feature-settings:"kern" 1;overflow-wrap:anywhere}}
+.k{{font-family:"{NAZ}";margin:0;font-feature-settings:"kern" 1;overflow-wrap:anywhere}}
 .d{{font-size:96px;line-height:1.2}}
 .s{{font-size:48px;line-height:1.3}}
 .o{{font-size:120px;line-height:1.15}}
 .m{{font-size:16px;line-height:1.5;max-width:900px}}
 .xs{{font-size:12px;line-height:1.5;max-width:900px}}
 .mot3r .k{{font-palette:--mot3r}}
-.p{{font-family:"RA Znak Punkt"}}
+.p{{font-family:"{NAZ} Punkt"}}
 .mot3r .p{{font-palette:--mot3rp}}
 .ss01{{font-feature-settings:"kern" 1,"ss01" 1}}
 .pok{{border-collapse:collapse;font-size:13px}}
@@ -920,19 +925,19 @@ header p{{margin:4px 0;color:#aaa;max-width:1100px}}
 .akc{{--akc:#20c568}}
 .mot3r.akc{{--akc:#f04a41}}
 .poswiata{{color:var(--akc);text-shadow:0 0 18px color-mix(in srgb,var(--akc) 55%,transparent)}}
-.odczyt{{font-family:"RA Znak Punkt";font-size:18px;letter-spacing:.08em;opacity:.7}}
+.odczyt{{font-family:"{NAZ} Punkt";font-size:18px;letter-spacing:.08em;opacity:.7}}
 .antena{{display:flex;align-items:center;gap:28px}}
 .antena svg{{height:200px;width:auto;color:var(--akc)}}
 .karta{{display:grid;gap:10px;max-width:620px;padding:26px 28px;background:rgba(255,255,255,.06);border-radius:18px}}
 .glify{{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:28px 48px 48px;background:#fff;color:#000}}
 .glify figure{{margin:0;border:1px solid #ddd}}
 .glify img{{width:100%;height:150px;object-fit:contain;display:block}}
-.glify figcaption{{text-align:center;padding:4px 0;font-family:"RA Znak";font-size:20px}}
+.glify figcaption{{text-align:center;padding:4px 0;font-family:"{NAZ}";font-size:20px}}
 </style></head><body>
 <header>
-  <h1>RA Znak</h1>
+  <h1>{NAZ}</h1>
   <p>Krój z liter logo m꥟†3R i m꥟sADD — PROPOZYCJA do akceptacji Króla (D43.404). Gramatyka: kreska 70, tylko 0° · 45° · 90°, kąt prosty (mot3r) i ścięcie 45° (mosADD), wysokość 670, x 395, odstęp 80. Słońce ꥟ to znak, nie litera; tarcza w barwie marki.</p>
-  <p>Pliki: RA-design-systems/systemy/kroj — GRAMATYKA.md, project/fonts/RAZnak-Regular i RAZnakPunkt-Regular (.otf, .woff2), project/glify/*.svg; język wizualny: JEZYK-WIZUALNY.md.</p>
+  <p>Pliki: RA-design-systems/systemy/kroj — GRAMATYKA.md, project/fonts/{NAZ_PLIK}-Regular i {NAZ_PLIK}Punkt-Regular (.otf, .woff2), project/glify/*.svg; język wizualny: JEZYK-WIZUALNY.md.</p>
 </header>
 <p class="et" style="padding:0 48px">LOGO (wektor z RADS) ↔ TE SAME LITERY Z KROJU</p>
 <div class="porownanie">
@@ -942,7 +947,7 @@ header p{{margin:4px 0;color:#aaa;max-width:1100px}}
 <p class="et" style="padding:0 48px">PIĘTRO 1 (D43.417) — PEŁNA ŁACINA NASZYCH JĘZYKÓW · CYRYLICA RU / UK / MN · WALUTY I TYPOGRAFIA</p>
 <section class="pole czern">
   {"".join(f'<p class="et">{k} · 48 px</p><p class="k s">{E(t)}</p>' for k, t in PANG)}
-  <p class="et">TE SAME · RA ZNAK PUNKT · 48 px</p>
+  <p class="et">TE SAME · {NAZ.upper()} PUNKT · 48 px</p>
   {"".join(f'<p class="k p s">{E(t)}</p>' for k, t in PANG[:4])}
   <p class="et">ZNAKI PIĘTRA 1 · 72 px</p>
   <p class="k" style="font-size:72px;line-height:1.3">{E(lac)}<br>{E(lac2)}<br>{E(cyr)}<br>{E(cyr2)}<br>{E(typ)}</p>
@@ -955,9 +960,9 @@ header p{{margin:4px 0;color:#aaa;max-width:1100px}}
 <p class="et" style="padding:0 48px">JĘZYK WIZUALNY GRUPY (D43.405) — RADS JEZYK-WIZUALNY.md: surowość · Nothing OS · lata 90 · magia eteru, miękko</p>
 <div class="jw">
   <div class="czern"><p class="et">1 · SUROWOŚĆ — SZKIELET</p><p class="k n">mosADD</p>
-    <p class="opis">RA Znak: konstrukcja z liter logo. Jedna kreska, tylko 0/45/90°, twarda siatka, zero ozdobników.</p></div>
+    <p class="opis">{NAZ}: konstrukcja z liter logo. Jedna kreska, tylko 0/45/90°, twarda siatka, zero ozdobników.</p></div>
   <div class="czern"><p class="et">2 · NOTHING OS — SKÓRA</p><p class="k p n">mosADD</p>
-    <p class="opis">RA Znak Punkt: ta sama litera rozpisana na kropki. Kropka na osi każdej kreski, co 70. Monochrom i jeden akcent.</p></div>
+    <p class="opis">{NAZ} Punkt: ta sama litera rozpisana na kropki. Kropka na osi każdej kreski, co 70. Monochrom i jeden akcent.</p></div>
   <div class="czern akc"><p class="et">3 · LATA 90 — PRZYPRAWA (≤ 10 %)</p><p class="k p n poswiata">08:40</p>
     <p class="odczyt">LINE 03 · 48 kHz · REV 06.12</p>
     <p class="opis">Duża liczba w matrycy punktowej, poświata tylko na niej, odczyt techniczny w rogu. Tekst ciągły nigdy w kropkach.</p></div>
@@ -973,9 +978,9 @@ header p{{margin:4px 0;color:#aaa;max-width:1100px}}
         <p class="opis" style="margin:0">Stan „nadaje”: krzyż z falami z kropek. Jedyny symbol eteru na tym widoku.</p></div>
     </div></div>
 </div>
-<section class="pole czern"><p class="et">RA ZNAK PUNKT · ALFABET · 72 px</p>
+<section class="pole czern"><p class="et">{NAZ.upper()} PUNKT · ALFABET · 72 px</p>
   <p class="k p" style="font-size:72px;line-height:1.25">{E(wers)}<br>{E(minu)}<br>{E(cyf)} {E(pl)}<br>{E(znaki)}</p>
-  <p class="et">RA ZNAK PUNKT · SŁOWA · 96 px</p><p class="k p" style="font-size:96px;line-height:1.2">{" ".join(slowa)}</p>
+  <p class="et">{NAZ.upper()} PUNKT · SŁOWA · 96 px</p><p class="k p" style="font-size:96px;line-height:1.2">{" ".join(slowa)}</p>
 </section>
 {blok("czern")}
 {blok("biel mot3r")}
@@ -1019,19 +1024,19 @@ def test_symetrii(otf_punkt, otf_surowy=None):
         f = TTFont(otf_surowy); nazwa = f.getBestCmap()[ord("m")]
         pts = {(round(x), round(y)) for c in _kontury_z_kroju(f, nazwa) for x, y in c}
         s = min(x for x, _ in pts) + max(x for x, _ in pts)
-        if {(s - x, y) for x, y in pts} != pts: bledy.append("RA Znak m: kontur nie jest lustrem")
+        if {(s - x, y) for x, y in pts} != pts: bledy.append("m (surowy): kontur nie jest lustrem")
     return bledy
 
 def _wynik_testu(bledy):
     if bledy:
         print("CZERWONE — symetria m:"); [print("  ✗", b) for b in bledy]; sys.exit(1)
-    print("ZIELONE — m M w W ш Ш щ Щ w osi (Punkt), m lustrem (RA Znak)")
+    print("ZIELONE — m M w W ш Ш щ Щ w osi (Punkt), m lustrem (surowy)")
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--test"]:           # python kroj-ra-znak.py --test [Punkt.otf] [surowy.otf]
+    if sys.argv[1:2] == ["--test"]:           # python m0ink.py --test [Punkt.otf] [surowy.otf]
         fn = os.path.join(OUT, "fonts")
-        _wynik_testu(test_symetrii(sys.argv[2] if len(sys.argv) > 2 else os.path.join(fn, "RAZnakPunkt-Regular.otf"),
-                                   sys.argv[3] if len(sys.argv) > 3 else os.path.join(fn, "RAZnak-Regular.otf")))
+        _wynik_testu(test_symetrii(sys.argv[2] if len(sys.argv) > 2 else os.path.join(fn, NAZ_PLIK + "Punkt-Regular.otf"),
+                                   sys.argv[3] if len(sys.argv) > 3 else os.path.join(fn, NAZ_PLIK + "-Regular.otf")))
         sys.exit(0)
     dane, cmap, spis = zbierz()
     otf, woff2 = zbuduj(dane, cmap)
