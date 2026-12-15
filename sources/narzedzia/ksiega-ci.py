@@ -33,7 +33,7 @@ REPO, NPM, CDN = "https://github.com/Hei33enberg/m0ink-font", "m0ink-font", "htt
 
 # ── teksty (pl, en) ──────────────────────────────────────────────────────────────────────────────────────────────────
 S = {
- "nav": [("Idea", "Idea"), ("Znaki", "Glyphs"), ("Języki", "Languages"), ("Siatka", "Grid"), ("Skala", "Scale"), ("Zasady", "Rules"), ("Zastosowania", "Uses"), ("Pliki", "Files"), ("Status", "Status"), ("Dla programistów", "Developers"), ("Historia", "History")],
+ "nav": [("Idea", "Idea"), ("Znaki", "Glyphs"), ("Języki", "Languages"), ("Siatka", "Grid"), ("Skala", "Scale"), ("Zasady", "Rules"), ("Zastosowania", "Uses"), ("Pliki", "Files"), ("Status", "Status"), ("Dla programistów", "Developers"), ("Historia", "History"), ("Znaki grupy", "Group marks")],
  "okl_podtytul": ("Księga identyfikacji kroju", "Typeface identity book"),
  "okl_usp": ("Darmowy krój open source zbudowany z gramatyki liter logo m0.", "A free open-source typeface built from the m0 logo grammar."),
  "okl_zasada": ("Jedna kreska. Tylko 0°, 45° i 90°. Zero krzywych.", "One stroke. Only 0°, 45° and 90°. No curves."),
@@ -151,6 +151,18 @@ S = {
  "own_h": ("Wydawca i prawa", "Publisher and rights"),
  "own_p": ("Copyright 2026 The m0.ink Project Authors. Wydawca: " + WYDAWCA + ". Krój powstał z udziałem narzędzi AI (Anthropic Claude); decyzje projektowe i gramatyka należą do zespołu m0.", "Copyright 2026 The m0.ink Project Authors. Publisher: " + WYDAWCA + ". The typeface was made with the help of AI tools (Anthropic Claude); design decisions and the grammar are the m0 team's."),
 
+ "s12": ("12 · Znaki grupy", "12 · Group marks"),
+ "s12_p": ("Wszystko 1:1 z istniejących plików RADS (animacje SMIL, kołowrót kanoniczny, ETER i jego glitch). Nic nie zostało przerysowane; gdy pliku nie ma, stoi „brak źródła”.", "Everything 1:1 from existing RADS files (SMIL animations, the canonical kolovrat, ETER and its glitch). Nothing was redrawn; where a file does not exist it says “no source”."),
+ "z1": ("Triskelion → kołowrót: stany animacji", "Triskelion → kolovrat: animation states"),
+ "z1_p": ("Ta sama animacja zatrzymana w 0, 25, 50, 75 i 100 % przejścia (chwila 0,3 s + p × 1,5 s). Słońce: mosADD zielone, mot3r czerwone, ETER fioletowe (ta sama animacja, barwa słońca z tokenu).", "The same animation paused at 0, 25, 50, 75 and 100 % of the transition (time 0.3 s + p × 1.5 s). Sun: mosADD green, mot3r red, ETER violet (the same animation, sun colour from the token)."),
+ "z2": ("Żywa animacja: pętla i jednorazowa", "Live animation: loop and once"),
+ "z3": ("Kołowrót kanoniczny", "The canonical kolovrat"),
+ "z4": ("Kołowrót 10-ramienny", "The 10-arm kolovrat"),
+ "z5": ("Znak ETER: ETER, 3T3R, ET3R, 3TER", "The ETER mark: ETER, 3T3R, ET3R, 3TER"),
+ "z6": ("Glitch ETER → 3T3R", "Glitch ETER → 3T3R"),
+ "z7": ("Rodzina znaków", "The mark family"),
+ "z8": ("Zasady użycia znaków", "Usage rules for the marks"),
+ "z9": ("Dobrze i źle", "Do and don't"),
  "s9": ("9 · Status wydania", "9 · Release status"),
  "s9_p": ("Stan na 15.12.2026. Każdy wiersz da się sprawdzić pod podanym adresem.", "State on 15 Dec 2026. Every row can be checked at the address given."),
  "th_what2": ("Co", "What"), "th_state2": ("Stan", "State"), "th_where": ("Gdzie", "Where"),
@@ -393,8 +405,120 @@ feat_html = "".join(f'<tr><td class="mono"><b>{a}</b></td><td>{esc(lang2(b_, c))
 api_html = "".join(f'<tr><td class="mono"><b>{esc(a)}</b></td><td>{esc(lang2(b_, c))}</td></tr>' for a, b_, c in S["dv_api"])
 tw_snip = "// tailwind.config.js\nmodule.exports = { theme: { extend: { fontFamily: {\n  m0ink: ['\"M0 Ink\"', 'sans-serif'],\n  punkt: ['\"M0 Ink Punkt\"', 'monospace'],\n} } } };"
 
-nav_ids = ["idea", "znaki", "jezyki", "siatka", "skala", "zasady", "uzycie", "pliki", "status", "dev", "historia"]
-nav_html = "".join(f'<a href="#{i}">{esc(n[0 if L=="pl" else 1])}</a>' for i, n in zip(nav_ids, S["nav"]))
+# ══ 12 · ZNAKI GRUPY (tylko wersja wewnętrzna; wszystko 1:1 z istniejących plików RADS, zero rysowania) ═══════════════════════════════════
+def _b(*p): return open(os.path.join(SYSTEMY, *p), "rb").read()
+def _u(b, mime="image/svg+xml"): return f"data:{mime};base64," + base64.b64encode(b).decode()
+def znaki_grupy():
+    ET_FIOLET = "#723ceb"                                        # token app-iridescent (3T3R, hsl 258 81% 58%) — słońce ETER
+    BG = [("czerni", "czerń", "black"), ("bieli", "biel", "white")]
+    def anim(marka, rodzaj, tlo):                                 # rodzaj: petla | raz | slonce-10
+        if marka == "mosadd": return _b("mosadd", "project", "identyfikacja", "animacja-mo", f"mosadd-mo-{rodzaj}-na-{tlo}.svg")
+        raw = _b("mot", "project", "assets", "Znak", "animacja-mo", f"mot3r-mo-{rodzaj}-na-{tlo}.svg")
+        return raw if marka == "mot3r" else raw.replace(b"#f04a41", ET_FIOLET.encode()).replace(b"#F04A41", ET_FIOLET.encode())
+    MARKI = [("mosadd", "mosADD", "#20c568"), ("mot3r", "mot3r", "#f04a41"), ("eter", "ETER", "#723CEB")]
+    # stany 0/25/50/75/100 %: ta sama animacja zatrzymana w chwili 0,3 s + p × 1,5 s (render przeglądarką, bez rysowania)
+    from playwright.sync_api import sync_playwright
+    PS = (0, .25, .5, .75, 1)
+    stany = {}
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(headless=True); pg = br.new_page(viewport={"width": 200, "height": 200}, device_scale_factor=2)
+        for m, _, _ in MARKI:
+            for tl, _, _ in BG:
+                svg = anim(m, "raz", tl).decode("utf-8").replace('width="128" height="128"', 'width="96" height="96"')
+                pg.set_content(f'<body style="margin:0">{svg}</body>')
+                for pr in PS:
+                    pg.evaluate("t=>{const s=document.querySelector('svg');s.pauseAnimations();s.setCurrentTime(t)}", 0.3 + 1.5 * pr + (0.02 if pr == 1 else 0))
+                    pg.wait_for_timeout(40)
+                    stany[(m, tl, pr)] = pg.locator("svg").screenshot(type="png")
+        br.close()
+    img = lambda b, w, h=None, mime="image/svg+xml", extra="": f'<img src="{_u(b, mime)}" width="{w}"' + (f' height="{h}"' if h else "") + f' alt="" {extra}>'
+    # A — stany
+    rows = ""
+    for m, nm, sun in MARKI:
+        for tl, tlpl, tlcss in BG:
+            rows += f'<tr><td><b>{nm}</b> · {lang2("na " + tlpl + "ni" if tl == "czerni" else "na bieli", "on " + ("black" if tl == "czerni" else "white"))}<br><small>{sun}</small></td>' + "".join(
+                f'<td class="stc">{img(stany[(m, tl, pr)], 96, 96, "image/png")}</td>' for pr in PS) + "</tr>"
+    sta = f'<div class="tw"><table class="ant"><thead><tr><th>{lang2("Znak", "Mark")}</th>' + "".join(f"<th>{int(pr*100)} %</th>" for pr in PS) + f'</tr></thead><tbody>{rows}</tbody></table></div>'
+    # B — żywe: pętla 4 s i jednorazowa 1,5 s, 48 i 24 px
+    rows = ""
+    for m, nm, sun in MARKI:
+        for tl, tlpl, tlcss in BG:
+            cells = "".join(f'<td class="stc">{img(anim(m, rz, tl), 48)}</td><td class="stc">{img(anim(m, rz, tl), 24)}</td>' for rz in ("petla", "raz"))
+            rows += f'<tr><td><b>{nm}</b> · {lang2("czerń" if tl == "czerni" else "biel", "black" if tl == "czerni" else "white")}</td>{cells}</tr>'
+    zyw = (f'<div class="tw"><table class="ant"><thead><tr><th>{lang2("Znak", "Mark")}</th><th>{lang2("pętla 4 s · 48 px", "loop 4 s · 48 px")}</th><th>24 px</th>'
+           f'<th>{lang2("jednorazowa 1,5 s · 48 px", "once 1.5 s · 48 px")}</th><th>24 px</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    # C — kołowrót kanoniczny i 10-ramienny
+    kan = _b("mosadd", "project", "assets", "Znak", "kolowrot-kanon-mot3r.svg")
+    syg_c, syg_b = _b("mot", "project", "assets", "Znak", "sygnet-na-czerni.svg"), _b("mot", "project", "assets", "Znak", "sygnet-na-bieli.svg")
+    sygm_c, sygm_b = _b("mot", "project", "assets", "Znak", "sygnet-maly-na-czerni.svg"), _b("mot", "project", "assets", "Znak", "sygnet-maly-na-bieli.svg")
+    kt = (f'<div class="znt"><div class="zk" style="background:#0b0b0b">{img(kan, 120, 120)}</div><p><b>{lang2('kanon','canon')}</b> {lang2("8 ramion co 45°, słońce z gradientu rodziny (bez tła)", "canonical, 8 arms every 45°, family gradient sun (no background)")}</p></div>'
+          f'<div class="znt"><div class="zk">{img(syg_c, 120, 120)}</div><p>{lang2("sygnet na czerni (od 64 px)", "sygnet on black (from 64 px)")}</p></div>'
+          f'<div class="znt"><div class="zk">{img(syg_b, 120, 120)}</div><p>{lang2("sygnet na bieli (od 64 px)", "sygnet on white (from 64 px)")}</p></div>'
+          f'<div class="znt"><div class="zk">{img(sygm_c, 32, 32)} {img(sygm_b, 32, 32)}</div><p>{lang2("sygnet mały, do 32 px (środek jednolity)", "small sygnet, up to 32 px (solid centre)")}</p></div>')
+    k10 = ""
+    for m, nm, sun in MARKI:
+        k10 += (f'<div class="znt"><div class="zk">{img(anim(m, "slonce-10", "czerni"), 96, 96)} {img(anim(m, "slonce-10", "bieli"), 96, 96)}</div>'
+                f'<p><b>{nm}</b> · 10 {lang2("ramion", "arms")} · {sun}<br>{img(anim(m, "slonce-10", "czerni"), 24, 24)} {img(anim(m, "slonce-10", "bieli"), 24, 24)}</p></div>')
+    # D — formy znaku eter
+    E = ("3t3r", "project", "assets", "Znak")
+    et_c, et_b = _b(*E, "eter-na-czerni.svg"), _b(*E, "eter-na-bieli.svg")
+    k1, k2, k3 = (_b(*E, f"eter-glitch-klatka-{i}.svg") for i in (1, 2, 3))
+    glitch = _b(*E, "eter-glitch-na-czerni.svg")
+    ET = (f'<div class="znt w"><div class="zk" style="background:#000">{img(et_c, None, 32)} {img(et_c, None, 160)}</div><p><b>ETER</b> · {lang2("na czerni, 32 px i duży", "on black, 32 px and large")}</p></div>'
+          f'<div class="znt w"><div class="zk" style="background:#fff">{img(et_b, None, 32)} {img(et_b, None, 160)}</div><p><b>ETER</b> · {lang2("na bieli, 32 px i duży", "on white, 32 px and large")}</p></div>'
+          f'<div class="znt w"><div class="zk" style="background:#000">{img(k3, None, 32)} {img(k3, None, 160)}</div><p><b>3T3R</b> · {lang2("klatka 3 glitcha, na czerni, 32 px i duży", "glitch frame 3, on black, 32 px and large")}</p></div>'
+          f'<div class="znt w brak"><div class="zk"><span>{lang2("brak źródła", "no source")}</span></div><p><b>3T3R</b> {lang2("na bieli", "on white")}: {lang2("w RADS jest tylko na czerni", "RADS has it on black only")}</p></div>'
+          f'<div class="znt w brak"><div class="zk"><span>{lang2("brak źródła", "no source")}</span></div><p><b>ET3R</b> · {lang2("nie ma wektora; w kanonie są ETER i 3T3R", "no vector exists; the canon has ETER and 3T3R")}</p></div>'
+          f'<div class="znt w brak"><div class="zk"><span>{lang2("brak źródła", "no source")}</span></div><p><b>3TER</b> · {lang2("nie ma wektora (jest tylko szkic zapisu „3†ER” w tekstach)", "no vector exists (only a text sketch “3†ER”)")}</p></div>')
+    GL = (f'<div class="znt w"><div class="zk" style="background:#000">{img(k1, None, 110)} {img(k2, None, 110)} {img(k3, None, 110)}</div><p>{lang2("glitch ETER → 3T3R: klatki 1, 2, 3", "glitch ETER → 3T3R: frames 1, 2, 3")}</p></div>'
+          f'<div class="znt w"><div class="zk" style="background:#000">{img(glitch, None, 110)}</div><p>{lang2("ten sam glitch żywy (pętla co 6 s)", "the same glitch, live (6 s loop)")}</p></div>')
+    # E — rodzina na jednej linii
+    ml, mb = _b("mosadd", "project", "assets", "Znak", "mosadd-logo-v3-na-czerni.svg"), _b("mosadd", "project", "assets", "Znak", "mosadd-logo-v3-na-bieli.svg")
+    tl_, tb_ = _b("mot", "project", "assets", "Znak", "mot3r-na-czerni.svg"), _b("mot", "project", "assets", "Znak", "mot3r-na-bieli.svg")
+    FAM = (f'<div class="znt w"><div class="zk" style="background:#000">{img(ml, None, 56)} {img(tl_, None, 56)} {img(et_c, None, 56)}</div><p>{lang2("rodzina na czerni: mosADD · mot3r · ETER", "the family on black: mosADD · mot3r · ETER")}</p></div>'
+           f'<div class="znt w"><div class="zk" style="background:#fff">{img(mb, None, 56)} {img(tb_, None, 56)} {img(et_b, None, 56)}</div><p>{lang2("rodzina na bieli", "the family on white")}</p></div>')
+    # F — zasady (wartości z README RADS: mosadd/project/identyfikacja, mot/project/assets/Znak, 3t3r/project/assets/Znak; „propozycja księgi” = brak w kanonie)
+    PR = lang2("propozycja księgi, do akceptacji", "book proposal, to be accepted")
+    zas = [
+      ("Triskelion → kołowrót (animacja)", "Triskelion → kolovrat (animation)",
+       "pokazany w 48 i 24 px; poniżej 24 px — sygnet statyczny, nie ruch. Pętla 4 s (0,6 triskelion · 1,4 przejście · 0,6 kołowrót · 1,4 powrót) albo jednorazowa 1,5 s (start 0,3 s, zostaje kołowrót); przy „ogranicz ruch” stoi kołowrót. Obraca się tylko kołowrót.",
+       "shown at 48 and 24 px; below 24 px use the static sygnet, not motion. Loop 4 s (0.6 triskelion · 1.4 transition · 0.6 kolovrat · 1.4 back) or once 1.5 s (start 0.3 s, stays the kolovrat); under “reduce motion” the kolovrat stands still. Only the kolovrat turns.",
+       "2 kreski kołowrotu (35 j. pola kanonu) — " + "propozycja księgi", "2 strokes of the kolovrat (35 units of the canon field) — book proposal",
+       "mosADD #20c568 · mot3r #f04a41 · ETER #723CEB (słońce); tusz #f2f2f2 / #0e1b16 (mosADD), #fff / #000 (mot3r)", "mosADD #20c568 · mot3r #f04a41 · ETER #723CEB (sun); ink #f2f2f2 / #0e1b16 (mosADD), #fff / #000 (mot3r)"),
+      ("Kołowrót kanoniczny", "Canonical kolovrat",
+       "sygnet pełny od 64 px; sygnet mały do 32 px (środek jednolity); najmniej 16 px (oczko ma tam ~3 px). Pole 167,5: pierścień oś r 28,65 (otwór 19,9, zewnątrz 37,4), kreska 17,5, słońce r 26,8 = 32 % pudełka, 8 ramion co 45°.",
+       "full sygnet from 64 px; small sygnet up to 32 px (solid centre); at least 16 px (the eye is ~3 px there). Field 167.5: ring axis r 28.65 (hole 19.9, outside 37.4), stroke 17.5, sun r 26.8 = 32 % of the box, 8 arms every 45°.",
+       "mosADD: 2 kreski (28 u) z każdej strony; dla samego kołowrotu — 2 kreski (35 j.) " + "(propozycja księgi)", "mosADD: 2 strokes (28 u) on each side; for the kolovrat alone — 2 strokes (35 units) (book proposal)",
+       "słońce mot3r #f04a41 (statyczne), mosADD #20c568; kanon bez tła ma słońce z gradientu rodziny hsl(258 81% 58%) → hsl(308 48% 52%)", "mot3r sun #f04a41 (static), mosADD #20c568; the background-free canon uses the family gradient hsl(258 81% 58%) → hsl(308 48% 52%)"),
+      ("Kołowrót 10-ramienny", "10-arm kolovrat",
+       "to samo ramię kanonu 1:1 powtórzone co 36° (Octopus vulgaris); to jedyna zmiana wobec kanonu. Min. jak kanon: pełny od 64 px, najmniej 16 px.",
+       "the same canon arm repeated 1:1 every 36° (Octopus vulgaris); the only change from the canon. Minimum as the canon: full from 64 px, at least 16 px.",
+       "jak kanon " + "(propozycja księgi)", "as the canon (book proposal)",
+       "mosADD #20c568 · mot3r #f04a41 · ETER #723CEB", "mosADD #20c568 · mot3r #f04a41 · ETER #723CEB"),
+      ("ETER i 3T3R ", "ETER and 3T3R ",
+       "litery złączone jak w „†3R” z mot3r; krzyż † jako T wystaje nad linię (od y 30) i pod nią (do 257,5); pierwsza litera E jest lustrem „3”. Pokazany w 32 px i dużo większy; zasady minimalnego rozmiaru w kanonie nie ma — 32 px sprawdzone na zrzutach, poniżej tylko sigil.",
+       "letters joined as in “†3R” of mot3r; the cross † as T rises above the line (from y 30) and below it (to 257.5); the E letters are mirrored “3”. Shown at 32 px and much larger; the canon has no minimum-size rule — 32 px checked on the screenshots, below that only the sigil.",
+       "2 kreski liter (35 j. pola znaku) " + "(propozycja księgi)", "2 letter strokes (35 units of the mark field) (book proposal)",
+       "znak jednobarwny: biel na czerni, czerń na bieli; glitch w fiolecie hsl(258 81% 58%)", "single-colour mark: white on black, black on white; the glitch in violet hsl(258 81% 58%)"),
+    ]
+    zrows = "".join(f'<tr><td><b>{lang2(a, b_)}</b></td><td>{esc(lang2(c, d))}</td><td>{esc(lang2(e, f))}</td><td>{esc(lang2(g, h))}</td></tr>' for a, b_, c, d, e, f, g, h in zas)
+    zasady = (f'<div class="tw"><table><thead><tr><th>{lang2("Znak", "Mark")}</th><th>{lang2("Rozmiar i ruch", "Size and motion")}</th><th>{lang2("Pole ochronne", "Clear space")}</th><th>{lang2("Barwy", "Colours")}</th></tr></thead><tbody>{zrows}</tbody></table></div>'
+              f'<p class="note">{lang2("Źródła reguł: README w systemy/mosadd/project/identyfikacja, systemy/mot/project/assets/Znak i systemy/3t3r/project/assets/Znak. Wiersze oznaczone „propozycja księgi” uzupełniają kanon i czekają na akceptację.", "Sources of the rules: the READMEs in systemy/mosadd/project/identyfikacja, systemy/mot/project/assets/Znak and systemy/3t3r/project/assets/Znak. Rows marked “book proposal” add to the canon and await acceptance.")}</p>')
+    # G — dobrze / źle (te same pliki, zmieniony tylko CSS)
+    ref = img(et_c, None, 56)
+    def ex(cls, cap, good=False, inner=None):
+        if inner is None: inner = img(et_c, None, 56, extra='class="%s"' % cls)
+        etk = esc(t("good") if good else t("bad"))
+        return ('<div class="dd %s"><div class="ex zex" style="background:#000">' % ("do" if good else "dn")) + inner + '</div><div class="cap"><b>' + etk + "</b> " + esc(cap) + "</div></div>"
+    dd = (ex("", lang2("Znak w oryginale, z polem ochronnym 2 kresek", "The mark as is, with a 2-stroke clear space"), True, f'<span class="pole">{ref}</span>')
+          + ex("zx1", lang2("Rozciągnięcie", "Stretching")) + ex("zx2", lang2("Obrót całego znaku", "Rotating the whole mark"))
+          + ex("zx3", lang2("Zła barwa (inny kolor niż biel/czerń/słońce marki)", "Wrong colour (not white/black/the brand sun)")) + ex("zx4", lang2("Cień i poświata", "Shadow and glow"))
+          + ex("zx5", lang2("Przezroczystość — znak ma być pełny", "Transparency — the mark must be solid")) + ex("zx6", lang2("Poniżej minimum", "Below the minimum")))
+    return dict(sta=sta, zyw=zyw, kt=kt, k10=k10, et=ET, gl=GL, fam=FAM, zas=zasady, dd=dd)
+ZG = {} if A.publiczna else znaki_grupy()
+
+nav_ids = ["idea", "znaki", "jezyki", "siatka", "skala", "zasady", "uzycie", "pliki", "status", "dev", "historia"] + ([] if A.publiczna else ["znakigrupy"])
+nav_html = "".join(f'<a href="#{i}">{esc(n[0 if L=="pl" else 1])}</a>' for i, n in zip(nav_ids, S["nav"][:len(nav_ids)]))
 do_dn = [("do", t("do1"), f'<p class="d1">{esc(t("lorem"))}</p>'),
          ("dn", t("dn1"), f'<p class="d1 x1">{esc(t("lorem"))}</p>'), ("dn", t("dn2"), f'<p class="d1 x2">{esc(t("lorem"))}</p>'), ("dn", t("dn3"), f'<p class="d1 x3">{esc(t("lorem"))}</p>'),
          ("dn", t("dn4"), f'<p class="d1 x4">{esc(t("lorem"))}</p>'), ("dn", t("dn5"), f'<p class="d1 x5">{esc(t("lorem"))}</p>'), ("dn", t("dn6"), f'<p class="d1 x6">{esc(t("lorem"))}</p>'),
@@ -409,6 +533,7 @@ rep = {
  "%%WID%%": wid_html, "%%KER%%": ker_html, "%%ACC%%": acc_demo, "%%KONT%%": kont_html, "%%SC%%": sc_html, "%%SPC%%": spc_html, "%%MIN%%": min_html, "%%DD%%": dd_html,
  "%%CSS%%": esc(css_snip), "%%STATUS%%": status_html, "%%VERFONT%%": ver_font_html, "%%VERNPM%%": ver_npm_html, "%%TOK%%": esc(tok), "%%GENS%%": esc(GEN_SNIP), "%%BUILDS%%": esc(BUILD_SNIP), "%%TESTS%%": esc(TEST_SNIP), "%%FEAT%%": feat_html, "%%API%%": api_html, "%%TW%%": esc(tw_snip), "%%NPM%%": esc(npm_snip), "%%CITE%%": esc(cite_txt), "%%BIB%%": esc(bib), "%%REPO%%": REPO, "%%NZ%%": str(N_ZNAKOW),
  "%%FMT1%%": esc(S["fmt"][0][1 if L=="pl" else 2]), "%%FMT2%%": esc(S["fmt"][1][1 if L=="pl" else 2]), "%%FMT3%%": esc(S["fmt"][2][1 if L=="pl" else 2]),
+ "%%ZG_STA%%": ZG.get("sta",""), "%%ZG_ZYW%%": ZG.get("zyw",""), "%%ZG_KT%%": ZG.get("kt",""), "%%ZG_K10%%": ZG.get("k10",""), "%%ZG_ET%%": ZG.get("et",""), "%%ZG_GL%%": ZG.get("gl",""), "%%ZG_FAM%%": ZG.get("fam",""), "%%ZG_ZAS%%": ZG.get("zas",""), "%%ZG_DD%%": ZG.get("dd",""),
  "%%BRAK%%": " ".join(sorted(brak_all - {"\ua95f"})),
 }
 for k in S: pass
@@ -421,6 +546,8 @@ HTML = HTML.replace("%TS3%", t("s3_p", zr=esc(pok["zrodlo"]))).replace("%TREST%"
 HTML = HTML.replace("%TS3%", t("s3_p", zr=esc(pok["zrodlo"])))
 HTML = HTML.replace("%TREST%", t("rest", l=", ".join("U+%04X" % ord(c) for c in sorted(brak_all - {"\ua95f"}))))
 for k, v in rep.items(): HTML = HTML.replace(k, v)
+if A.publiczna: HTML = re.sub(r"<!--ZG-->.*?<!--/ZG-->", "", HTML, flags=re.S)
+else: HTML = HTML.replace("<!--ZG-->", "").replace("<!--/ZG-->", "")
 left = re.findall(r"%%[A-Z0-9]+%%|%T[A-Z]*:?[a-z0-9_]*%", HTML)
 if left: print("NIEPODMIENIONE:", sorted(set(left))[:20]); sys.exit(1)
 if A.publiczna:    # bez wewnętrznych numerów decyzji i nazw systemów grupy

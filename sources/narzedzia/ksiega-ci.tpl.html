@@ -102,6 +102,13 @@ td.bar{position:relative;min-width:130px}td.bar i{position:absolute;left:0;top:0
 .biz{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.biz>div{width:255px;height:165px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--line)}.biz .f{background:var(--ink);color:var(--paper)}.biz .f b{font-family:"M0 Ink";font-size:46px;line-height:1}.biz .r{background:var(--paper);border:1px solid var(--ink)}.biz .r b{font-family:"M0 Ink";font-weight:700;font-size:18px}.biz .r small{font-family:"Inter Tight";font-size:12px;line-height:1.4;display:block}.biz .f small{font-family:"M0 Ink";font-weight:700;font-size:9px;letter-spacing:.08em}
 .phwrap{height:470px;display:flex;justify-content:center;overflow:hidden}.phone{width:390px;height:690px;border:10px solid var(--ink);border-radius:36px;background:var(--paper);transform:scale(.66);transform-origin:top center;padding:44px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:none}
 .phone .st{display:flex;justify-content:space-between;font-family:"M0 Ink";font-weight:700;font-size:12px;letter-spacing:.08em}.phone h6{font-family:"M0 Ink";font-weight:700;font-size:44px;margin:4px 0 0}.phone .big{font-family:"M0 Ink Punkt";font-size:68px;line-height:1;color:var(--ink);background:var(--ink);color:var(--green);padding:18px;text-shadow:0 0 6px #20c56888}.phone .li{border:1px solid var(--ink);padding:14px 16px;display:flex;justify-content:space-between;background:#fff;font-size:16px}.phone .li b{font-family:"M0 Ink";font-weight:700;font-size:20px}
+/* znaki grupy */
+table.ant td.stc,table.ant td{vertical-align:middle;text-align:center}table.ant td:first-child{text-align:left}table.ant td.stc{background:repeating-conic-gradient(#e9e9e5 0 25%,#f4f3ef 0 50%) 0 0/16px 16px}
+.zt{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 14px}.znt{border:1px solid var(--ink);background:#fff;display:flex;flex-direction:column}.znt.w{grid-column:span 2}
+.znt .zk{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;min-height:150px;padding:14px;background:#f4f3ef}.znt p{margin:0;padding:8px 12px;border-top:1px solid var(--ink);font-size:15px}
+.znt.brak .zk{border:2px dashed #0b0b0b66;margin:10px;background:transparent}.znt.brak .zk span{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.zex img{display:block}.zx1{transform:scaleX(1.3);transform-origin:center}.zx2{transform:rotate(-14deg)}.zx3{filter:sepia(1) saturate(6) hue-rotate(-30deg) brightness(.85)}.zx4{filter:drop-shadow(0 0 10px #20c568) drop-shadow(4px 4px 0 #888)}.zx5{opacity:.4}.zx6{width:9px;height:auto}
+.pole{display:inline-block;padding:28px 35px;outline:1px dashed #20c568;outline-offset:-1px}
 /* programiści, status, historia */
 .api td:first-child,.feat td:first-child{white-space:nowrap}.tw a{word-break:break-all}
 h4.sub{font-size:16px;margin:22px 0 6px}
@@ -273,8 +280,21 @@ pre{background:#fff;border:1px solid var(--ink);padding:14px;margin:6px 0 14px;o
   <div class="tw"><table><thead><tr><th>%T:th_ver%</th><th>%T:th_date%</th><th>%T:th_chg%</th></tr></thead><tbody>%%VERFONT%%</tbody></table></div>
   <h3 class="b">%T:ver_npm%</h3>
   <div class="tw"><table><thead><tr><th>%T:th_ver%</th><th>%T:th_date%</th><th>%T:th_chg%</th></tr></thead><tbody>%%VERNPM%%</tbody></table></div>
-  <div class="foot"><b>%%MARKA%%</b><span>%T:foot%</span></div>
 </div></section>
+<!--ZG--><section class="pg" id="znakigrupy"><div class="wrap">
+  <div class="sh"><h2>%T:s12%</h2></div>
+  <p class="lead">%T:s12_p%</p>
+  <h3 class="b">%T:z1%</h3><p class="note">%T:z1_p%</p>%%ZG_STA%%
+  <h3 class="b">%T:z2%</h3>%%ZG_ZYW%%
+  <h3 class="b">%T:z3%</h3><div class="zt">%%ZG_KT%%</div>
+  <h3 class="b">%T:z4%</h3><div class="zt">%%ZG_K10%%</div>
+  <h3 class="b">%T:z5%</h3><div class="zt">%%ZG_ET%%</div>
+  <h3 class="b">%T:z6%</h3><div class="zt">%%ZG_GL%%</div>
+  <h3 class="b">%T:z7%</h3><div class="zt">%%ZG_FAM%%</div>
+  <h3 class="b">%T:z8%</h3>%%ZG_ZAS%%
+  <h3 class="b">%T:z9%</h3><div class="dds">%%ZG_DD%%</div>
+</div></section><!--/ZG-->
+<div class="wrap"><div class="foot"><b>%%MARKA%%</b><span>%T:foot%</span></div></div>
 </main>
 
 <div id="zoom" aria-live="polite"><div class="z" id="zg">A</div><div class="zp" id="zp">A</div><small id="zi"></small></div>
