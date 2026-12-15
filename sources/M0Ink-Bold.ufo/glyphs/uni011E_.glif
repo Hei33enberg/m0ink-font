@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni011E" format="2">
+  <advance width="540"/>
+  <unicode hex="011E"/>
+  <outline>
+    <contour>
+      <point x="155" y="670" type="line"/>
+      <point x="144" y="660" type="line"/>
+      <point x="40" y="556" type="line"/>
+      <point x="40" y="114" type="line"/>
+      <point x="44" y="110" type="line"/>
+      <point x="55" y="100" type="line"/>
+      <point x="59" y="95" type="line"/>
+      <point x="154" y="0" type="line"/>
+      <point x="386" y="0" type="line"/>
+      <point x="500" y="114" type="line"/>
+      <point x="500" y="385" type="line"/>
+      <point x="255" y="385" type="line"/>
+      <point x="255" y="285" type="line"/>
+      <point x="400" y="285" type="line"/>
+      <point x="400" y="156" type="line"/>
+      <point x="329" y="85" type="line"/>
+      <point x="211" y="85" type="line"/>
+      <point x="140" y="156" type="line"/>
+      <point x="140" y="514" type="line"/>
+      <point x="211" y="585" type="line"/>
+      <point x="500" y="585" type="line"/>
+      <point x="500" y="670" type="line"/>
+      <point x="176" y="670" type="line"/>
+      <point x="171" y="675" type="line"/>
+      <point x="159" y="675" type="line"/>
+    </contour>
+    <contour>
+      <point x="115" y="730" type="line"/>
+      <point x="425" y="730" type="line"/>
+      <point x="425" y="880" type="line"/>
+      <point x="325" y="880" type="line"/>
+      <point x="325" y="830" type="line"/>
+      <point x="215" y="830" type="line"/>
+      <point x="215" y="880" type="line"/>
+      <point x="115" y="880" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Eogonek" format="2">
+  <advance width="475"/>
+  <unicode hex="0118"/>
+  <outline>
+    <contour>
+      <point x="365" y="0" type="line"/>
+      <point x="365" y="-180" type="line"/>
+      <point x="505" y="-180" type="line"/>
+      <point x="505" y="-110" type="line"/>
+      <point x="435" y="-110" type="line"/>
+      <point x="435" y="70" type="line"/>
+      <point x="110" y="70" type="line"/>
+      <point x="110" y="300" type="line"/>
+      <point x="255" y="300" type="line"/>
+      <point x="255" y="370" type="line"/>
+      <point x="110" y="370" type="line"/>
+      <point x="110" y="600" type="line"/>
+      <point x="435" y="600" type="line"/>
+      <point x="435" y="670" type="line"/>
+      <point x="40" y="670" type="line"/>
+      <point x="40" y="0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

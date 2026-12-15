@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cedilla" format="2">
+  <advance width="255"/>
+  <unicode hex="00B8"/>
+  <outline>
+    <contour>
+      <point x="145" y="35" type="line"/>
+      <point x="145" y="-110" type="line"/>
+      <point x="75" y="-110" type="line"/>
+      <point x="75" y="-180" type="line"/>
+      <point x="215" y="-180" type="line"/>
+      <point x="215" y="35" type="line"/>
+    </contour>
+  </outline>
+</glyph>

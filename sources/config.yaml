@@ -1,0 +1,9 @@
+sources:
+  - M0Ink-Regular.ufo
+  - M0Ink-Bold.ufo
+familyName: "M0 Ink"
+buildVariable: false
+buildOTF: false
+buildWebfont: false
+autohintTTF: false
+removeOutlineOverlaps: false

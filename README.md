@@ -78,17 +78,20 @@ Desktop: install the files from `fonts/otf` (or `fonts/ttf`).
 | `fonts/otf` | OpenType CFF, for desktop |
 | `fonts/webfonts` | WOFF2, for the web |
 | `css/m0ink.css` | `@font-face` for all four styles |
-| `sources/` | the single source: every glyph described as stroke axes on a grid, plus SVG of each glyph; `ksiega-ci.py` generates the identity book |
+| `sources/` | UFO sources + `config.yaml` (gftools-builder); `narzedzia/` = the generator that defines every glyph, plus SVG of each glyph; `ksiega-ci.py` generates the identity book |
 | `docs/` | identity book (HTML works offline, PDF) |
 
 ## Build from source
 
-Every glyph is code: `sources/narzedzia/kroj-ra-znak.py` describes each letter as stroke axes on the grid
-(stroke 70 units, half-stroke grid 35). `wydanie.py` builds the public files.
+The sources follow the Google Fonts upstream layout: `sources/M0Ink-Regular.ufo`, `sources/M0Ink-Bold.ufo` and `sources/config.yaml`
+(built with [gftools-builder](https://github.com/googlefonts/gftools)). The UFOs are exported from the generator that defines every glyph as stroke axes
+on a grid (stroke 70 units, half-stroke grid 35), so the generator stays the single source of truth.
 
 ```sh
-pip install -r requirements.txt
-python sources/narzedzia/wydanie.py .
+pip install -r requirements.txt gftools
+gftools-builder sources/config.yaml                  # M0 Ink Regular + Bold -> fonts/ttf
+python sources/narzedzia/wydanie.py .                # all four styles (incl. M0 Ink Punkt) -> fonts/ttf, otf, webfonts
+python sources/narzedzia/eksport-ufo.py sources 979 250   # re-export the UFOs from the generator
 ```
 
 The grammar (in Polish): [`sources/GRAMATYKA.pl.md`](sources/GRAMATYKA.pl.md).
